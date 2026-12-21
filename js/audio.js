@@ -11,6 +11,19 @@ const HALLOWEEN_TRACKS = [
   [2347.005,"Born for the Hammer"]
 ];
 const HALLOWEEN_AUDIO_END = 2579.44;
+const CHRISTMAS_TRACKS = [
+  "All I Want for Christmas Is You",
+  "Joy to the World",
+  "Deck the Halls",
+  "Jingle Bell",
+  "We Wish You a Merry Christmas",
+  "It Came upon the Midnight Clear",
+  "Winter Snow",
+  "Give Thanks",
+  "The First Noel",
+  "Silent Night"
+];
+const MUSIC_PLAYLISTS = ["wrestlers", "halloween", "noel"];
 
 const AUDIO_LIBRARY = {
   music: {
@@ -18,6 +31,10 @@ const AUDIO_LIBRARY = {
     ...Object.fromEntries(HALLOWEEN_TRACKS.map(([start,label],index)=>{
       const id=`halloween_${String(index+1).padStart(2,"0")}`;
       return [id,{label,playlist:"halloween",seasonal:true,start,src:`assets/audio/music/halloween/${id}.mp3?v=cuts2`}];
+    })),
+    ...Object.fromEntries(CHRISTMAS_TRACKS.map((label,index)=>{
+      const id=`noel_${String(index+1).padStart(2,"0")}`;
+      return [id,{label,playlist:"noel",seasonal:true,src:`assets/audio/music/noel/${id}.mp3`}];
     })),
     agathe_aries: { label: "Agathe Aries", wrestler: "Agathe Aries", src: "assets/audio/music/agathe_aries.mp3" },
     g_king: { label: "G KING", wrestler: "G KING", src: "assets/audio/music/g_king.wav" },
@@ -376,6 +393,13 @@ function isHalloweenAudioSeasonActive(now = Date.now()) {
   return Number(now) >= HALLOWEEN_AUDIO_SEASON.startsAt && Number(now) < HALLOWEEN_AUDIO_SEASON.endsAt;
 }
 
+const CHRISTMAS_AUDIO_START = Date.parse("2026-12-21T20:00:00+01:00");
+const CHRISTMAS_AUDIO_END = Date.parse("2027-01-11T00:00:00+01:00");
+
+function isChristmasAudioSeasonActive(now = Date.now()) {
+  return now >= CHRISTMAS_AUDIO_START && now < CHRISTMAS_AUDIO_END;
+}
+
 class AudioManager {
   constructor(library) {
     this.library = library;
@@ -436,13 +460,16 @@ class AudioManager {
   }
 
   loadSettings() {
-    const defaults = { musicVolume: 0.7, sfxVolume: 0.85, muted: false, playlists:{wrestlers:true,halloween:isHalloweenAudioSeasonActive()} };
+    const defaults = {
+      musicVolume: 0.7, sfxVolume: 0.85, muted: false,
+      playlists:{wrestlers:true,halloween:isHalloweenAudioSeasonActive(),noel:isChristmasAudioSeasonActive()}
+    };
     try {
       const saved=JSON.parse(localStorage.getItem(this.storageKey) || "{}");
       const playlists={...defaults.playlists,...saved.playlists};
-      playlists.wrestlers=Boolean(playlists.wrestlers);
-      playlists.halloween=Boolean(playlists.halloween);
-      if(!playlists.wrestlers&&!playlists.halloween)playlists.wrestlers=true;
+      this.christmasPreferenceSet=typeof saved.playlists?.noel==="boolean";
+      for(const key of MUSIC_PLAYLISTS)playlists[key]=Boolean(playlists[key]);
+      if(!MUSIC_PLAYLISTS.some(key=>playlists[key]))playlists.wrestlers=true;
       return { ...defaults, ...saved, playlists };
     } catch {
       return defaults;
@@ -451,7 +478,11 @@ class AudioManager {
 
   saveSettings() {
     try {
-      localStorage.setItem(this.storageKey, JSON.stringify(this.settings));
+      const playlists={...this.settings.playlists};
+      // Saving the volume before launch must not opt the player out of Christmas.
+      if(!this.christmasPreferenceSet && playlists.noel===isChristmasAudioSeasonActive() &&
+         (playlists.wrestlers || playlists.halloween))delete playlists.noel;
+      localStorage.setItem(this.storageKey, JSON.stringify({...this.settings,playlists}));
     } catch {
       // Audio preferences are optional.
     }
@@ -484,7 +515,7 @@ class AudioManager {
 
   isTrackEnabled(id) {
     const item=this.library.music[id];
-    if(item?.playlist==="halloween")return this.settings.playlists.halloween;
+    if(item?.playlist)return Boolean(this.settings.playlists[item.playlist]);
     if(item?.wrestler)return this.settings.playlists.wrestlers;
     return false;
   }
@@ -494,15 +525,19 @@ class AudioManager {
   }
 
   startupMusicId(now=Date.now()) {
-    const halloween=this.playlistMusicIds().filter(id=>this.library.music[id].playlist==="halloween");
-    if(isHalloweenAudioSeasonActive(now)&&halloween.length)return halloween[Math.floor(Math.random()*halloween.length)];
+    const season=isChristmasAudioSeasonActive(now)?"noel":isHalloweenAudioSeasonActive(now)?"halloween":null;
+    if(season && this.settings.playlists[season]){
+      const tracks=this.playlistMusicIds().filter(id=>this.library.music[id].playlist===season);
+      if(tracks.length)return tracks[Math.floor(Math.random()*tracks.length)];
+    }
     return this.firstWrestlerMusicId();
   }
 
   setPlaylistEnabled(playlist,enabled) {
-    if(!["wrestlers","halloween"].includes(playlist))return false;
+    if(!MUSIC_PLAYLISTS.includes(playlist))return false;
     const next={...this.settings.playlists,[playlist]:Boolean(enabled)};
-    if(!next.wrestlers&&!next.halloween)return false;
+    if(!MUSIC_PLAYLISTS.some(key=>next[key]))return false;
+    if(playlist==="noel")this.christmasPreferenceSet=true;
     this.settings.playlists=next;
     this.wrestlerQueue=[];
     this.wrestlerFuture=[];
@@ -592,6 +627,8 @@ class AudioManager {
       audio.addEventListener("ended", () => {
         if (this.music === audio) this.playNextWrestlerMusic(1200);
       }, { once: true });
+      // Christmas cuts already end just after the music. Let their final notes ring out.
+      if(item.playlist==="noel")return;
       audio.addEventListener("timeupdate", () => {
         if (this.music !== audio) return;
         if (audio.dataset.crossfadeArmed === "1") return;
@@ -630,7 +667,7 @@ class AudioManager {
         }
         this.unlocked = true;
         this.pendingMusicId = null;
-        if (fadeInDuration) this.fadeAudioIn(music, fadeInDuration);
+        if (fadeInDuration) this.fadeAudioIn(music, item.playlist==="noel"?Math.min(100,fadeInDuration):fadeInDuration);
       })
       .catch(() => {
         if (requestId === this.musicRequestId && this.music === music) {
@@ -879,9 +916,10 @@ function renderMusicPlaylists() {
     const selected=audioManager.currentMusicId||audioManager.pendingMusicId||select.value;
     select.innerHTML=[
       ["wrestlers","Catcheurs",audioManager.wrestlerMusicIds()],
-      ["halloween","Halloween",Object.keys(AUDIO_LIBRARY.music).filter(id=>AUDIO_LIBRARY.music[id].playlist==="halloween")]
+      ["halloween","Halloween",Object.keys(AUDIO_LIBRARY.music).filter(id=>AUDIO_LIBRARY.music[id].playlist==="halloween")],
+      ["noel","Noël",Object.keys(AUDIO_LIBRARY.music).filter(id=>AUDIO_LIBRARY.music[id].playlist==="noel")]
     ].filter(([key])=>audioManager.settings.playlists[key]).map(([key,label,ids])=>{
-      const sorted=key==="halloween"?ids:ids.sort((a,b)=>AUDIO_LIBRARY.music[a].label.localeCompare(AUDIO_LIBRARY.music[b].label,"fr",{sensitivity:"base"}));
+      const sorted=key==="wrestlers"?ids.sort((a,b)=>AUDIO_LIBRARY.music[a].label.localeCompare(AUDIO_LIBRARY.music[b].label,"fr",{sensitivity:"base"})):ids;
       return `<optgroup label="${label}">${sorted.map(id=>`<option value="${id}">${AUDIO_LIBRARY.music[id].label}</option>`).join("")}</optgroup>`;
     }).join("");
     if(audioManager.isTrackEnabled(selected))select.value=selected;

@@ -3410,6 +3410,84 @@ const CARD_DATA = [
     "renderArt": "assets/card_renders/rare_managers_r_man_halloween.png",
     "exclusiveEvent": "halloween_2026",
     "musicId": "r_man"
+  },
+  {
+    "key": "rare_catcheurs_black_sam_noel",
+    "type": "Catcheur",
+    "rarity": "Rare",
+    "name": "Black Sam",
+    "stats": {
+      "Force": 8,
+      "Vitesse": 3,
+      "Technique": 6,
+      "Charisme": 7
+    },
+    "effect": "Avant chaque duel, lancez un dé. Pour ce duel, gagnez +1 Force et Charisme sur 3 ou moins, +2 sur 4 ou plus.",
+    "ability": "noelBlackSamDie",
+    "renderArt": "assets/card_renders/noel_black_sam.png",
+    "exclusiveEvent": "noel_2026",
+    "musicId": "black_sam"
+  },
+  {
+    "key": "rare_managers_yann_le_kersaudec_noel",
+    "type": "Manager",
+    "rarity": "Rare",
+    "name": "Yann Le Kersaudec",
+    "stats": {},
+    "effect": "Tant que cette carte est en jeu, vos cartes événementielles ignorent les malus et les annulations adverses.",
+    "ability": "noelYannProtection",
+    "renderArt": "assets/card_renders/noel_yann_le_kersaudec.png",
+    "exclusiveEvent": "noel_2026"
+  },
+  {
+    "key": "legende_catcheurs_rayen_gurzil_noel",
+    "type": "Catcheur",
+    "rarity": "Legende",
+    "name": "Rayen Gurzil",
+    "stats": {
+      "Force": 8,
+      "Vitesse": 6,
+      "Technique": 6,
+      "Charisme": 8
+    },
+    "effect": "Si vous avez perdu le duel précédent, gagnez +3 dans la statistique de ce duel.",
+    "ability": "noelRayenComeback",
+    "renderArt": "assets/card_renders/noel_rayen_gurzil.png",
+    "exclusiveEvent": "noel_2026",
+    "musicId": "rayen_gurzil"
+  },
+  {
+    "key": "legende_catcheurs_erik_inoa_noel",
+    "type": "Catcheur",
+    "rarity": "Legende",
+    "name": "Erik Inoa",
+    "stats": {
+      "Force": 7,
+      "Vitesse": 5,
+      "Technique": 7,
+      "Charisme": 9
+    },
+    "effect": "Apparition : gagnez +2 dans la meilleure statistique de base du catcheur adverse.",
+    "ability": "noelErikCopyStrength",
+    "renderArt": "assets/card_renders/noel_erik_inoa.png",
+    "exclusiveEvent": "noel_2026"
+  },
+  {
+    "key": "legende_catcheurs_dorian_garcia_noel",
+    "type": "Catcheur",
+    "rarity": "Legende",
+    "name": "Dorian Garcia",
+    "stats": {
+      "Force": 5,
+      "Vitesse": 8,
+      "Technique": 6,
+      "Charisme": 9
+    },
+    "effect": "Au prochain duel, gagnez +1 Charisme après une victoire en Vitesse, ou +1 Vitesse après une victoire en Charisme.",
+    "ability": "noelDorianAlternation",
+    "renderArt": "assets/card_renders/noel_dorian_garcia.png",
+    "exclusiveEvent": "noel_2026",
+    "musicId": "dorian_garcia"
   }
 ];
 
@@ -3631,6 +3709,11 @@ const EFFECT_REGISTRY = {
   winNextEnemySpeedMinus2: { timing:"win", text:"Après victoire : prochain catcheur adverse -2 Vitesse." },
   winNextEnemySpeedMinus3: { timing:"win", text:"Après victoire : prochain catcheur adverse -3 Vitesse." },
   winSpeedCharisma1: { timing:"win", text:"Après victoire : +1 Vitesse et +1 Charisme." },
+  noelBlackSamDie: { timing:"roulette", text:"Avant chaque duel, lancez un dé. Pour ce duel, gagnez +1 Force et Charisme sur 3 ou moins, +2 sur 4 ou plus." },
+  noelYannProtection: { timing:"passif", text:"Tant que cette carte est en jeu, vos cartes événementielles ignorent les malus et les annulations adverses." },
+  noelRayenComeback: { timing:"duel", text:"Si vous avez perdu le duel précédent, gagnez +3 dans la statistique de ce duel." },
+  noelErikCopyStrength: { timing:"apparition", text:"Apparition : gagnez +2 dans la meilleure statistique de base du catcheur adverse." },
+  noelDorianAlternation: { timing:"victoire", text:"Au prochain duel, gagnez +1 Charisme après une victoire en Vitesse, ou +1 Vitesse après une victoire en Charisme." },
   roundDieChooseStat: { timing:"roulette", text:"À chaque duel : dé à 6 faces ; sur 5 ou plus, choisis la statistique du duel.", choice:true },
   objectDieBonusOrDraw: { timing:"entry", text:"Ajoute +1 au dé de l'effet du catcheur ; sans effet au dé, pioche immédiatement une carte." }
 };
@@ -3721,6 +3804,7 @@ function playMusic(id){isWrestlerMusic(id) ? sound()?.playMusic(id) : sound()?.p
 function fadeMusic(id,duration=800){if(isWrestlerMusic(id))sound()?.fadeMusic(id,duration)}
 function showMenu(){
   hideOptions();
+  if(G?.mode==="blitz"&&!G.over&&document.getElementById("game").classList.contains("active"))return blitzConfirmExit();
   if(G?.mode==="online"&&G?.over)window.closeOnlineSession?.();
   applyHalloweenTheme();
   show("menu");
@@ -4198,8 +4282,10 @@ function renderProfileStats(profile, connected){
 
 const CARD_SLEEVES=[
   {id:"classic",label:"Classique",filter:"none",art:"assets/branding/allstars_card_back.png"},
+  {id:"noel",label:"Étoile givrée",filter:"none",art:"assets/noel/etoile-givree.png",acquisition:"Boutique de Noël 2026 · 15 sucres d’orge"},
   {id:"halloween",label:"Halloween",filter:"none",art:"assets/branding/allstars_card_back_halloween.png",acquisition:"Distribué lors de l’événement d’Halloween 2026"}
 ];
+function christmasReleased(){return typeof CHRISTMAS_AUDIO_START==="number"&&Date.now()>=CHRISTMAS_AUDIO_START}
 function normalizeSleeveId(id){return CARD_SLEEVES.some(item=>item.id===id)?id:"classic"}
 function ownsCardSleeve(id){return id==="classic"||Boolean(playerState.cosmeticInventory?.sleeves?.[id])}
 function equippedCardSleeve(){return ownsCardSleeve(playerState.sleeveId)?normalizeSleeveId(playerState.sleeveId):"classic"}
@@ -4212,7 +4298,7 @@ function setSleeveStyle(el,id){
   el.style.setProperty("--card-back-art",sleeveArt(id));
 }
 function renderSleevePicker(){
-  return `<section class="sleeve-picker"><h3>Protège-cartes</h3><div class="sleeve-options">${CARD_SLEEVES.map(item=>{
+  return `<section class="sleeve-picker"><h3>Protège-cartes</h3><div class="sleeve-options">${CARD_SLEEVES.filter(item=>item.id!=="noel"||christmasReleased()||ownsCardSleeve(item.id)).map(item=>{
     const owned=ownsCardSleeve(item.id),equipped=equippedCardSleeve()===item.id;
     return `<button type="button" class="sleeve-option${equipped?" selected":""}${owned?"":" is-unowned"}" aria-pressed="${equipped}" aria-disabled="${!owned}" aria-describedby="cardSleeveAcquisition" onmouseenter="showSleeveAcquisition('${item.id}')" onfocus="showSleeveAcquisition('${item.id}')" onclick="selectCardSleeve('${item.id}')"><span class="sleeve-preview" style="--card-back-filter:${item.filter};--card-back-art:${sleeveArt(item.id)}">${owned?"":'<span class="collection-count is-unowned sleeve-unowned-badge">Non possédé</span>'}</span><strong>${escapeHtml(item.label)}</strong>${owned?`<small>${equipped?"Équipé":"Choisir"}</small>`:""}</button>`;
   }).join("")}</div><p id="cardSleeveAcquisition" class="sleeve-acquisition" aria-live="polite" hidden></p></section>`;
@@ -4560,6 +4646,7 @@ function buildLinkedPcTransferData(bundle,remote){
   const linked=JSON.parse(JSON.stringify(bundle)),pc=linked.playerState,cloud=remotePlayerState(remote)||{};
   pc.collection=mergeSavedCounts(cloud.collection,pc.collection);
   pc.careerUnlocked=Math.max(Number(pc.careerUnlocked)||0,Number(cloud.careerUnlocked)||0);
+  pc.christmasBlitz=cloud.christmasBlitz||pc.christmasBlitz||null;
   pc.cosmeticInventory={...cloud.cosmeticInventory,...pc.cosmeticInventory,sleeves:{...cloud.cosmeticInventory?.sleeves,...pc.cosmeticInventory?.sleeves}};
   pc.limitedRewards={...cloud.limitedRewards,...pc.limitedRewards};
   pc.settledOnlineMatches={...cloud.settledOnlineMatches,...pc.settledOnlineMatches};
@@ -4795,6 +4882,7 @@ function serializedPlayerState(){
     guestOrigin:playerState.guestOrigin||null,
     boosterTickets:playerState.boosterTickets||{},
     challenge:playerState.challenge||null,
+    christmasBlitz:playerState.christmasBlitz||null,
     starterGranted:Boolean(playerState.starterGranted),
     welcomeClaimed:Boolean(playerState.welcomeClaimed),
     limitedRewards:playerState.limitedRewards||{},
@@ -4875,6 +4963,7 @@ function remotePlayerState(remote){
       collection:remote.collection||{},
       boosterTickets:remote.boosterTickets||{},
       challenge:remote.challenge||null,
+      christmasBlitz:remote.christmasBlitz||null,
       starterGranted:Boolean(remote.starterGranted),
       welcomeClaimed:Boolean(remote.welcomeClaimed),
       limitedRewards:remote.limitedRewards||{},
@@ -4922,6 +5011,7 @@ function mergePlayerStateForHydration(remotePlayer,localPlayer){
     credits:localIsNewer ? Number(localPlayer.credits)||0 : Number(remotePlayer.credits)||0,
     collection:mergeSavedCounts(remotePlayer.collection,localPlayer.collection),
     boosterTickets:mergeSavedCounts(remotePlayer.boosterTickets,localPlayer.boosterTickets),
+    christmasBlitz:(localIsNewer?localPlayer.christmasBlitz:remotePlayer.christmasBlitz)||remotePlayer.christmasBlitz||localPlayer.christmasBlitz||null,
     challenge:localIsNewer ? (localPlayer.challenge||null) : (remotePlayer.challenge||null),
     starterGranted:Boolean(remotePlayer.starterGranted||localPlayer.starterGranted),
     welcomeClaimed:Boolean(remotePlayer.welcomeClaimed||localPlayer.welcomeClaimed),
@@ -6421,9 +6511,9 @@ function recordSupportDelta(card,before,owner,opp){
 
 function invertOpponentSupports(owner){
   const opp=owner.side==="player"?G.ai:G.player;
-  if(isCardEffectImmune(opp.cat))return;
+  if(ignoresEnemyEffect(opp.cat))return;
   for(const slot of ["man","obj"]){
-    const card=opp[slot];if(!card)continue;
+    const card=opp[slot];if(!card||protectedEventCard(opp,card))continue;
     const restoring=card.ability==="invertedSupport";
     const ability=restoring?card.originalAbility:card.ability;
     if(slot==="man"){
@@ -6499,7 +6589,7 @@ function applyInvertedSupportRound(owner,opp){
   if(ability==="turnEnemyPinMinus10")opp.pinShield=Number(opp.pinShield||0)-10;
   if(ability==="turnOpponentDiscardWorldCharisma"){
     draw(owner,1);
-    if(["Kyle Hoxton","Drix","Saitovic"].includes(owner.cat.card.name)&&opp.cat&&!isCardEffectImmune(opp.cat))opp.cat.mods.Charisme+=1;
+    if(["Kyle Hoxton","Drix","Saitovic"].includes(owner.cat.card.name)&&opp.cat&&!ignoresEnemyEffect(opp.cat))opp.cat.mods.Charisme+=1;
   }
   const permanentChance={turnRandomPermanent10:.1,turnRandomPermanent20:.2,turnRandomPermanent30:.3}[ability];
   if(permanentChance&&Math.random()<permanentChance){
@@ -6976,13 +7066,13 @@ function recoverNamedWrestler(owner,source,names){
 
 function applyEnemyStatChoiceMinus1(owner,source){
   const enemy=owner.side==="player"?G.ai:G.player;
-  if(!enemy?.cat||isCardEffectImmune(enemy.cat)){
+  if(!enemy?.cat||ignoresEnemyEffect(enemy.cat)){
     log(`[EFFET] ${source.name} : aucun catcheur adverse vulnérable sur le ring.`);
     showEffectFeedback(source,source.name,"Aucune cible","block");
     return;
   }
   const applyStat=stat=>{
-    if(!STATS.includes(stat)||!enemy?.cat||isCardEffectImmune(enemy.cat))return;
+    if(!STATS.includes(stat)||!enemy?.cat||ignoresEnemyEffect(enemy.cat))return;
     enemy.cat.mods[stat]-=1;
     log(`[EFFET] ${source.name} : ${enemy.cat.card.name} perd 1 ${stat}.`);
     showEffectFeedback(source,source.name,`${stat} adverse -1`,"malus");
@@ -7219,12 +7309,12 @@ function closeHandReveal(){
 }
 
 function hasWrestlerDieEffect(owner){
-  return ["entryDieEnemyRandomStatLoss","roundDieChooseStat"].includes(wrestlerAbility(owner?.cat));
+  return ["entryDieEnemyRandomStatLoss","roundDieChooseStat","noelBlackSamDie"].includes(wrestlerAbility(owner?.cat));
 }
 
 function wrestlerDieBonus(owner){
   const object=owner?.obj;
-  if(!object||owner.objectsBlocked||isCardEffectImmune(owner.cat))return 0;
+  if(!object||(owner.objectsBlocked&&!protectedEventCard(owner,object))||isCardEffectImmune(owner.cat))return 0;
   const inverted=object.ability==="invertedSupport"&&object.originalAbility==="objectDieBonusOrDraw";
   if(object.ability!=="objectDieBonusOrDraw"&&!inverted)return 0;
   return supportEffectMultiplier(owner,object)*(inverted?-1:1);
@@ -7243,7 +7333,7 @@ function applyMaskToEntryDie(owner,opponent,object){
   if(die?.kind!=="entry-stat-loss"||die.round!==G.round)return;
   const objectId=object.id||cardKey(object);
   if((die.appliedObjects||[]).includes(objectId))return;
-  if(opponent?.cat?.card.id!==die.targetId||isCardEffectImmune(opponent.cat))return;
+  if(opponent?.cat?.card.id!==die.targetId||ignoresEnemyEffect(opponent.cat))return;
   const bonus=wrestlerDieBonus(owner);
   if(!bonus)return;
   opponent.cat.mods[die.stat]-=bonus;
@@ -7255,7 +7345,7 @@ function applyMaskToEntryDie(owner,opponent,object){
 }
 
 function applyWrestlerEntryEffect(owner,c){
-  if(owner.wrestlerEffectsBlocked&&c.ability&&c.ability!=="entryInvertOpponentSupports"){
+  if(owner.wrestlerEffectsBlocked&&!protectedEventCard(owner,c)&&c.ability&&c.ability!=="entryInvertOpponentSupports"){
     log(`[EFFET] ${c.name} est annulé par le bonus adverse.`);
     showEffectFeedback(c,c.name,"Effet annulé","block");
     return;
@@ -7287,7 +7377,7 @@ function applyWrestlerEntryEffect(owner,c){
   }
   if(c.ability==="entryDieEnemyRandomStatLoss"){
     const opponent=owner.side==="player"?G.ai:G.player;
-    if(!opponent?.cat||isCardEffectImmune(opponent.cat)){
+    if(!opponent?.cat||ignoresEnemyEffect(opponent.cat)){
       log(`[EFFET] ${c.name} : aucun catcheur adverse vulnérable sur le ring.`);
       return;
     }
@@ -7364,7 +7454,7 @@ function applyWrestlerEntryEffect(owner,c){
   }
   if(c.ability==="entryEnemyTechniqueMinus2"){
     const enemy=owner.side==="player"?G.ai:G.player;
-    if(enemy?.cat&&!isCardEffectImmune(enemy.cat)){
+    if(enemy?.cat&&!ignoresEnemyEffect(enemy.cat)){
       enemy.cat.mods.Technique-=2;
       log(`[EFFET] ${c.name} : ${enemy.cat.card.name} perd 2 Technique.`);
       showEffectFeedback(c,c.name,"Technique adverse -2","malus");
@@ -7372,7 +7462,7 @@ function applyWrestlerEntryEffect(owner,c){
   }
   if(c.ability==="entryEnemyForceMinus2"){
     const enemy=owner.side==="player"?G.ai:G.player;
-    if(enemy?.cat&&!isCardEffectImmune(enemy.cat)){
+    if(enemy?.cat&&!ignoresEnemyEffect(enemy.cat)){
       enemy.cat.mods.Force-=2;
       log(`[EFFET] ${c.name} : ${enemy.cat.card.name} perd 2 Force.`);
       showEffectFeedback(c,c.name,"Force adverse -2","malus");
@@ -7380,7 +7470,7 @@ function applyWrestlerEntryEffect(owner,c){
   }
   if(c.ability==="entryResetEnemyStatMods"){
     const enemy=owner.side==="player"?G.ai:G.player;
-    if(enemy?.cat&&!isCardEffectImmune(enemy.cat)){
+    if(enemy?.cat&&!ignoresEnemyEffect(enemy.cat)){
       enemy.cat.mods={...normalizeMods(enemy.cat.permanentMods)};
       enemy.cat.firstRoundRandomMods=zeroMods();
       log(`[EFFET] ${c.name} annule les modifications de statistiques de ${enemy.cat.card.name}.`);
@@ -7556,13 +7646,13 @@ function applyRoundManagerEffects(){
       log(`[EFFET] ${owner.cat.card.name} ${charismaPenalty?"cumule":"relance"} son bonus : ${feedback}.`);
       showEffectFeedback(owner.cat.card,owner.cat.card.name,feedback,charismaPenalty?"special":"buff");
     }
-    if((catAbility==="turnEnemyForceMinus1"||catAbility==="turnEnemyForceMinus2")&&opp.cat&&!isCardEffectImmune(opp.cat)){
+    if((catAbility==="turnEnemyForceMinus1"||catAbility==="turnEnemyForceMinus2")&&opp.cat&&!ignoresEnemyEffect(opp.cat)){
       const value=catAbility==="turnEnemyForceMinus2"?2:1;
       opp.cat.mods.Force-=value;
       log(`${owner.cat.card.name} affaiblit ${opp.cat.card.name} : -${value} Force.`);
       showEffectFeedback(opp.cat.card,owner.cat.card.name,`-${value} Force`,"malus");
     }
-    if(catAbility==="turnEnemySpeedMinus1"&&opp.cat&&!isCardEffectImmune(opp.cat)){
+    if(catAbility==="turnEnemySpeedMinus1"&&opp.cat&&!ignoresEnemyEffect(opp.cat)){
       opp.cat.mods.Vitesse-=1;
       log(`${owner.cat.card.name} affaiblit ${opp.cat.card.name} : -1 Vitesse.`);
       showEffectFeedback(opp.cat.card,owner.cat.card.name,"-1 Vitesse","malus");
@@ -7579,7 +7669,7 @@ function applyRoundManagerEffects(){
         showEffectFeedback(owner.cat.card,owner.cat.card.name,feedback,Object.keys(gains).length?"buff":"block");
       }
     }
-    if((catAbility==="turnEnemyRandomPermanent1Max5"||catAbility==="turnEnemyRandomPermanent2Max3")&&opp.cat&&!isCardEffectImmune(opp.cat)){
+    if((catAbility==="turnEnemyRandomPermanent1Max5"||catAbility==="turnEnemyRandomPermanent2Max3")&&opp.cat&&!ignoresEnemyEffect(opp.cat)){
       const value=catAbility==="turnEnemyRandomPermanent2Max3"?2:1;
       const max=catAbility==="turnEnemyRandomPermanent2Max3"?3:5;
       const count=owner.cat.enemyRandomPenaltyCount||0;
@@ -7645,7 +7735,7 @@ function applyRoundManagerEffects(){
         log(`[EFFET] ${owner.man.name} force ${opp.label} à défausser ${discarded.name}.`);
         showEffectFeedback(owner.cat?.card||owner.man,owner.man.name,"Défausse adverse","malus");
       }
-      if(["Kyle Hoxton","Drix","Saitovic"].includes(owner.cat?.card?.name)&&opp.cat&&!isCardEffectImmune(opp.cat)){
+      if(["Kyle Hoxton","Drix","Saitovic"].includes(owner.cat?.card?.name)&&opp.cat&&!ignoresEnemyEffect(opp.cat)){
         opp.cat.mods.Charisme-=1;
         log(`[EFFET] ${owner.man.name} affaiblit ${opp.cat.card.name} : -1 Charisme.`);
         showEffectFeedback(opp.cat.card,owner.man.name,"-1 Charisme","malus");
@@ -7933,8 +8023,14 @@ function releaseSupportEffects(owner,opp){
   owner.objectDurationBonus=0;
 }
 
+function protectedEventCard(owner,card){
+  return Boolean(card?.exclusiveEvent&&owner?.man?.ability==="noelYannProtection");
+}
+function ignoresEnemyEffect(s){
+  return isCardEffectImmune(s)||protectedEventCard(s?.owner,s?.card);
+}
 function wrestlerAbility(s){
-  if(!s||s.owner?.wrestlerEffectsBlocked)return null;
+  if(!s||(s.owner?.wrestlerEffectsBlocked&&!protectedEventCard(s.owner,s.card)))return null;
   if(s.card?.ability==="entryCopyOpponentAbility")return s.copiedAbility||null;
   return s.card?.ability || null;
 }
@@ -7959,6 +8055,7 @@ function cardFromTaggedState(catState){
 }
 
 function canTagPlayer(){
+  if(G?.mode==="blitz")return false;
   if(!G||G.over||G.resolving||pendingChosenHandDiscard()||G.discarding||G.tagging)return false;
   if(G.currentTurn!=="player")return false;
   const p=G.player;
@@ -8142,7 +8239,7 @@ function applyEffectUntracked(owner,opp,c){
     }
     case"cancelObjects":{
       opp.objectsBlocked=true;
-      if(opp.obj)revertActiveObject(opp,true);
+      if(opp.obj&&!protectedEventCard(opp,opp.obj))revertActiveObject(opp,true);
       feedback="Objets adverses annulés";
       kind="block";
       break;
@@ -8151,7 +8248,7 @@ function applyEffectUntracked(owner,opp,c){
       owner.objectsBlocked=true;
       opp.objectsBlocked=true;
       if(owner.obj)revertActiveObject(owner,true);
-      if(opp.obj)revertActiveObject(opp,true);
+      if(opp.obj&&!protectedEventCard(opp,opp.obj))revertActiveObject(opp,true);
       feedback="Tous les objets annulés";
       kind="block";
       break;
@@ -8159,8 +8256,8 @@ function applyEffectUntracked(owner,opp,c){
     case"cancelObjectsManagers":{
       opp.objectsBlocked=true;
       opp.managersBlocked=true;
-      if(opp.obj)revertActiveObject(opp,true);
-      if(opp.man){
+      if(opp.obj&&!protectedEventCard(opp,opp.obj))revertActiveObject(opp,true);
+      if(opp.man&&!protectedEventCard(opp,opp.man)){
         opp.grave.push(opp.man);
         opp.man=null;
       }
@@ -8343,6 +8440,7 @@ function applyEquippedObjectWrestlerBonus(owner,onComplete=()=>{}){
 }
 
 function playCard(p,opp,c,idx,announce=false){
+  if(G?.mode==="blitz"&&(G.over||G.resolving||!BLITZ_CARDS.some(card=>card.key===c.key)))return;
   if(c.type==="Catcheur"){
     if(G.tagging===p.side&&c.id===p.tagLockedCardId)return announce&&log("Ce catcheur vient de sortir : choisis un autre relais.");
     if(p.played.Catcheur||p.cat)return announce&&log("Vous avez déjà un catcheur.");
@@ -8350,6 +8448,13 @@ function playCard(p,opp,c,idx,announce=false){
     p.cat.owner=p;
     applyPendingEntryMods(p,p.cat);
     applyWrestlerEntryEffect(p,c);
+    // Si le premier catcheur entre seul, attendre la première cible possible.
+    if(p.cat&&opp.cat)for(const [entrant,target] of [[p.cat,opp.cat],[opp.cat,p.cat]]){
+      if(wrestlerAbility(entrant)!=="noelErikCopyStrength"||entrant.christmasEntryStat)continue;
+      const stats=target.card.stats;
+      entrant.christmasEntryStat=STATS.reduce((best,k)=>stats[k]>stats[best]?k:best);
+      showEffectFeedback(entrant.card,entrant.card.name,"+2 "+entrant.christmasEntryStat,"buff");
+    }
     announceOpeningRoundEffect(p);
     p.played.Catcheur=true;
     p.hand.splice(idx,1);
@@ -8381,7 +8486,7 @@ function playCard(p,opp,c,idx,announce=false){
   } else if(c.type==="Objet"){
     if(G.tagging===p.side)return announce&&log("Choisis un catcheur pour terminer le TAG.");
     if(!p.cat)return announce&&log("Il faut un catcheur pour jouer un objet.");
-    if(p.objectsBlocked){
+    if(p.objectsBlocked&&!protectedEventCard(p,c)){
       p.grave.push(c);
       p.hand.splice(idx,1);
       return announce&&log(`${c.name} est annulé.`);
@@ -8426,6 +8531,7 @@ function playCard(p,opp,c,idx,announce=false){
 }
 
 function aiTurnSequence(){
+  if(G?.mode==="blitz")return blitzAiTurn();
   if(G?.mode==="online")return;
   if(G.over||G.resolving||G.currentTurn!=="ai")return;
 
@@ -8599,10 +8705,14 @@ function finishEndTurn(){
   render();
   announceTurn();
 
-  if(G.currentTurn==="ai"&&G.mode!=="online")setTimeout(aiTurnSequence,1000);
+  if(G.currentTurn==="ai"&&G.mode!=="online"){
+    const match=G;
+    setTimeout(()=>{if(match===G&&!G.over)aiTurnSequence();},1000);
+  }
 }
 
 function resolveBattle(){
+  if(G?.mode==="blitz")return blitzResolveBattle();
   G.resolving=true;
   markOnlineDirty();
   render();
@@ -8639,6 +8749,10 @@ function score(s,stat){
   if(!immune&&s.owner?.man?.ability==="invertedSupport"&&s.owner.man.originalAbility==="mAll2IfGrave3"&&s.owner.grave.filter(card=>card.type==="Catcheur").length>=3)v-=2;
   const ability=wrestlerAbility(s);
   if(!ability)return v;
+  if(ability==="noelBlackSamDie"&&s.effectDie?.round===G.round&&["Force","Charisme"].includes(stat))v+=s.effectDie.result>=4?2:1;
+  if(ability==="noelRayenComeback"&&s.owner?.lastDuelLostRound===G.round-1)v+=3;
+  if(ability==="noelDorianAlternation"&&s.nextChristmasBonus?.round===G.round&&s.nextChristmasBonus.stat===stat)v++;
+  if(ability==="noelErikCopyStrength"&&s.christmasEntryStat===stat)v+=2;
   const firstRound=isRoundEffectActive(s);
   if((ability==="firstRoundAll1ThenRandomTransfer"||ability==="firstRoundAll2ThenRandomTransfer")&&firstRound)v+=ability==="firstRoundAll2ThenRandomTransfer"?2:1;
   if(ability==="firstRoundRandomStats5"&&firstRound)v+=Number(s.firstRoundRandomMods?.[stat]||0);
@@ -8812,6 +8926,7 @@ function preventFirstDefeat(loser){
 }
 
 function duel(){
+  if(G?.mode==="blitz")return blitzDuel();
   G.matchPhase="duel";
   render();
   const stat=G.stat;
@@ -8849,6 +8964,7 @@ function duel(){
   if(rerollLostDuelWithObject(winner,true))return;
   const finishDuel=()=>{
     if(G.mode==="challenge"&&G.challenge){
+      rememberChristmasDuel(winner,loser);
       if(ps>as)return challengePlayerWinsRound(ps-as,stat);
       return challengeBossWinsRound();
     }
@@ -9011,7 +9127,14 @@ function lowerRarityPinBonus(winner,loser){
     ?30:0;
 }
 
+function rememberChristmasDuel(winner,loser){
+  loser.lastDuelLostRound=G.round;
+  if(wrestlerAbility(winner.cat)==="noelDorianAlternation"&&["Vitesse","Charisme"].includes(G.stat)){
+    winner.cat.nextChristmasBonus={round:G.round+1,stat:G.stat==="Vitesse"?"Charisme":"Vitesse"};
+  }
+}
 function win(winner,loser,reason){
+  rememberChristmasDuel(winner,loser);
   playSound("victoire_duel");
   log(`<b>${winner.label}</b> gagne le duel.`);
   winner.wins++;
@@ -9079,7 +9202,7 @@ function win(winner,loser,reason){
   }
 
   const finishWin=()=>{
-    if(loserAbility==="lossEnemyTechniqueMinus2"&&winner.cat){
+    if(loserAbility==="lossEnemyTechniqueMinus2"&&winner.cat&&!ignoresEnemyEffect(winner.cat)){
       winner.cat.mods.Technique-=2;
       log(`${loser.cat.card.name} encaisse mais casse la Technique adverse : -2 Technique.`);
       showEffectFeedback(loser.cat.card,loser.cat.card.name,"Technique adverse -2","malus");
@@ -9180,6 +9303,7 @@ function updateMatchPhaseDisplay(){
 }
 
 function render(){
+  if(typeof renderBlitzHud==="function")renderBlitzHud();
   document.getElementById("game")?.classList.toggle("allstar-match",G?.mode==="challenge");
   renderChallengeMatchHud();
   updateTagButton();
@@ -9356,8 +9480,10 @@ function cardHTML(c,attrs="",id=""){
   attrs=`data-card-id="${escapeAttr(c.id||id||"")}" ${attrs}`;
   const effectOverlay=effectOverlayHTML(c);
   if(c.renderArt){
+    const christmasFoil=c.exclusiveEvent==="noel_2026"&&c.rarity==="Legende";
     return `<div class="game-card rendered ${String(c.type||"").toLowerCase()} ${String(c.rarity||"").toLowerCase()}" ${attrs}>
       <img class="full-card-art" src="${renderArtSrc(c.renderArt)}" alt="${c.name}" onerror="this.closest('.game-card')?.classList.add('render-fallback');this.remove()">
+      ${christmasFoil?'<span class="christmas-card-foil" aria-hidden="true"></span>':""}
       <div class="render-card-fallback">
         <b>${c.name}</b>
         <span>${displayCardType(c.type)} - ${c.rarity||"Standard"}</span>
@@ -9394,7 +9520,7 @@ function log(txt){
 
 function showRound(){
   const ov=document.getElementById("roundOverlay");
-  document.getElementById("roundText").textContent="ROUND "+G.round;
+  document.getElementById("roundText").textContent=(G.mode==="blitz"?"MANCHE ":"ROUND ")+G.round;
   ov.classList.add("active");
   setTimeout(()=>ov.classList.remove("active"),1150);
 }
@@ -9585,6 +9711,12 @@ function roundDieStatContender(){
   const contenders=[];
   for(const owner of [G.player,G.ai]){
     const cat=owner.cat;
+    if(wrestlerAbility(cat)==="noelBlackSamDie"&&cat.effectDie?.round!==G.round){
+      const die=rollWrestlerEffectDie(owner,"christmas");
+      const message="Dé : "+die.result+" · +"+(die.result>=4?2:1)+" Force et Charisme";
+      log("[DÉ] "+cat.card.name+" · "+message);
+      showEffectFeedback(cat.card,cat.card.name,message,"buff",2400);
+    }
     if(wrestlerAbility(cat)!=="roundDieChooseStat"||cat.statDieRound===G.round)continue;
     cat.statDieRound=G.round;
     const die=rollWrestlerEffectDie(owner,"choose-stat");
@@ -10332,6 +10464,7 @@ function loadPlayerState(){
         guestOrigin:saved.guestOrigin||null,
         boosterTickets:saved.boosterTickets||{},
         challenge:saved.challenge||null,
+        christmasBlitz:saved.christmasBlitz||null,
         starterGranted:Boolean(saved.starterGranted),
         welcomeClaimed:Boolean(saved.welcomeClaimed),
         limitedRewards:saved.limitedRewards||{},
@@ -10398,6 +10531,7 @@ function savePlayerState(){
       guestOrigin:playerState.guestOrigin||null,
       boosterTickets:playerState.boosterTickets||{},
       challenge:playerState.challenge||null,
+      christmasBlitz:playerState.christmasBlitz||null,
       starterGranted:playerState.starterGranted,
       welcomeClaimed:playerState.welcomeClaimed,
       limitedRewards:playerState.limitedRewards||{},
@@ -10620,7 +10754,8 @@ function renderCollection(){
   const search=normalizeDeckFilterText(document.getElementById("collectionSearch")?.value);
   const typeFilter=document.getElementById("collectionTypeFilter")?.value||"";
   const rarityFilter=document.getElementById("collectionRarityFilter")?.value||"";
-  const catalog=CARD_DATA
+  const released=CARD_DATA.filter(c=>c.exclusiveEvent!=="noel_2026"||christmasReleased()||ownedCount(c.key));
+  const catalog=released
     .filter(card=>{
       if(typeFilter&&card.type!==typeFilter)return false;
       if(rarityFilter&&card.rarity!==rarityFilter)return false;
@@ -10634,7 +10769,7 @@ function renderCollection(){
     })
     .sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"fr",{sensitivity:"base"}));
   summary.innerHTML=`
-    <span><b>${owned.length}</b> / ${CARD_DATA.length} cartes uniques</span>
+    <span><b>${owned.length}</b> / ${released.length} cartes uniques</span>
     <span><b>${total}</b> cartes au total</span>
     <span><b>${playerState.credits}</b> crédits</span>
   `;
@@ -11038,7 +11173,7 @@ function hashString(value){
 function weeklyChallengeBoss(){
   const weekKey=challengeWeekKey();
   const pool=CARD_DATA
-    .filter(card=>card.type==="Catcheur"&&CHALLENGE_HP_BY_RARITY[card.rarity]&&(!card.exclusiveEvent||isHalloweenEventActive()))
+    .filter(card=>card.type==="Catcheur"&&CHALLENGE_HP_BY_RARITY[card.rarity]&&(!card.exclusiveEvent||(card.exclusiveEvent===HALLOWEEN_EVENT.id&&isHalloweenEventActive())))
     .sort((a,b)=>rarityRank(a.rarity)-rarityRank(b.rarity)||String(a.name).localeCompare(String(b.name))||cardKey(a).localeCompare(cardKey(b)));
   const boss=pool[hashString(`ALLSTAR-${weekKey}`)%Math.max(1,pool.length)]||CARD_DATA.find(card=>card.type==="Catcheur");
   return {weekKey,boss,bossKey:boss?cardKey(boss):null};
@@ -11492,7 +11627,7 @@ function cardMatchesCareerStats(card, stats=[]){
 function careerSupportPool(entry, rarity=null){
   const priorities=entry.priorityStats||[];
   return CARD_DATA
-    .filter(card=>card.type!=="Catcheur"&&(!rarity||card.rarity===rarity))
+    .filter(card=>card.type!=="Catcheur"&&(card.exclusiveEvent!=="noel_2026"||christmasReleased())&&(!rarity||card.rarity===rarity))
     .sort((a,b)=>{
       const aMatch=cardMatchesCareerStats(a,priorities)?0:1;
       const bMatch=cardMatchesCareerStats(b,priorities)?0:1;
@@ -12052,14 +12187,14 @@ function setDeckPreview(cardOrKey){
 // Une carte peut appartenir à plusieurs familles ; les identifiants d'effet
 // évitent de dépendre de la formulation affichée sur son visuel.
 const DECK_EFFECT_FAMILIES=[
-  {id:"stats",label:"Bonus de stats",test:ability=>/^(?:bellRandomStats2|bonus(?:EquippedForceSpeed2|OdysseeTechForceTeam|PassionForceCharTeam|PfiCharSpeedTeam)|bossSecondWind|charismaWinRandom3|drawToSixBonusStats|entry(?:CopyOpponentStatChanges|DiscardUpTo3RandomStat2|IfTrevorInGraveFTV1|MelusineGraveSpeedTechnique1Each|RandomStat3|RandomStats5IfMoreWrestlersGrave|StatChoice3)|first(?:Round(?!OpponentMill1)|WinAll1)|graveElAmnesicoAll1|m(?:All|Char|Force|Random|Technique|Vitesse|Weakest)|managerOwnedTechForceSpeed1|matchRoundOneAll1|next(?:EntryAll1|SpeedOnFirstLoss)|object(?:Choice|Owned)|pinObject20|reveal(?:CharlieEachRoundForcePin|DanEachRoundTechSpeed2|ObjectHandCharSpeed)|round(?:2|4|Rps)|secondPlayer|starter|techniqueRound1|turn(?:CatRandom|CharismaMinus1|RandomPermanent|RandomTransfer)|winSpeedCharisma1)/.test(ability)},
+  {id:"stats",label:"Bonus de stats",test:ability=>/^(?:noelBlackSamDie|noelRayenComeback|noelDorianAlternation|noelErikCopyStrength|bellRandomStats2|bonus(?:EquippedForceSpeed2|OdysseeTechForceTeam|PassionForceCharTeam|PfiCharSpeedTeam)|bossSecondWind|charismaWinRandom3|drawToSixBonusStats|entry(?:CopyOpponentStatChanges|DiscardUpTo3RandomStat2|IfTrevorInGraveFTV1|MelusineGraveSpeedTechnique1Each|RandomStat3|RandomStats5IfMoreWrestlersGrave|StatChoice3)|first(?:Round(?!OpponentMill1)|WinAll1)|graveElAmnesicoAll1|m(?:All|Char|Force|Random|Technique|Vitesse|Weakest)|managerOwnedTechForceSpeed1|matchRoundOneAll1|next(?:EntryAll1|SpeedOnFirstLoss)|object(?:Choice|Owned)|pinObject20|reveal(?:CharlieEachRoundForcePin|DanEachRoundTechSpeed2|ObjectHandCharSpeed)|round(?:2|4|Rps)|secondPlayer|starter|techniqueRound1|turn(?:CatRandom|CharismaMinus1|RandomPermanent|RandomTransfer)|winSpeedCharisma1)/.test(ability)},
   {id:"malus",label:"Malus de stats",test:ability=>/^(?:entryDieEnemy|entryEnemy|lossEnemy|turnEnemy(?:Force|Random|Speed)|turnOpponentDiscardWorldCharisma|winNextEnemy)/.test(ability)},
   {id:"draw",label:"Pioche",test:ability=>/draw|megaphoneRound1/i.test(ability)},
   {id:"discard",label:"Défausse",test:ability=>/discard|mill|megaphoneRound1/i.test(ability)},
   {id:"recover",label:"Récupération",test:ability=>/recover|winCaptureOpponent|bossSecondWind|entryPlaySupportFromGrave/i.test(ability)},
   {id:"cancel",label:"Annulation",test:ability=>/cancel|immuneOtherCardEffects|entryResetEnemyStatMods/i.test(ability)},
   {id:"pin",label:"Tombé",test:ability=>/pin/i.test(ability)},
-  {id:"defense",label:"Protection / survie",test:ability=>/pinShield|pinDual|turnEnemyPinMinus10|firstLossDeck|bossSecondWind|immuneOtherCardEffects|lossReturnEnemyWrestlerToHand/i.test(ability)},
+  {id:"defense",label:"Protection / survie",test:ability=>/noelYannProtection|pinShield|pinDual|turnEnemyPinMinus10|firstLossDeck|bossSecondWind|immuneOtherCardEffects|lossReturnEnemyWrestlerToHand/i.test(ability)},
   {id:"wheel",label:"Roulette / duel",test:ability=>/wheel|reroll|sameStatNext|roundRpsAll1|roundDieChooseStat/i.test(ability)},
   {id:"tag",label:"Tag",test:ability=>/tag/i.test(ability)},
   {id:"deck",label:"Manipulation du deck",test:ability=>/tutor|entryRecoverFactionDeck|recoverBonusDeck|recoverJaydonOrFenrir|firstRoundOpponentMill1/i.test(ability)},

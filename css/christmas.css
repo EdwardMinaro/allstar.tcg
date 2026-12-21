@@ -1,0 +1,309 @@
+[hidden]#blitzHud,[hidden]#blitzResult,[hidden]#christmasDeckEditor,[hidden]#christmasModePicker{display:none!important}
+.christmas-mode-popup{position:relative;width:min(480px,90vw);padding:28px 30px 30px;border-color:#a56b22}
+.christmas-mode-popup h2{font-size:27px;font-weight:1000;font-style:italic;text-transform:uppercase;color:#ffd35d;text-shadow:2px 2px #000;margin:0 30px 24px}
+.christmas-mode-options{display:flex;flex-direction:column;gap:14px}.christmas-mode-options .small-btn{width:100%;font-size:22px;padding:16px 12px}
+.christmas-mode-close{position:absolute;right:10px;top:9px;min-width:30px;padding:1px 8px!important;font-size:23px!important}
+#blitzLobby.christmas-mode-select .challenge-menu-card,#blitzLobby.christmas-blitz-lobby .challenge-menu-card{max-height:calc(100vh - 30px);overflow:auto}
+#blitzLobby.christmas-blitz-lobby .challenge-layout{min-height:0!important;grid-template-columns:minmax(360px,.9fr) minmax(500px,1.1fr)!important}
+#blitzLobby.christmas-blitz-lobby .challenge-preview{min-height:0!important;flex-direction:column;gap:14px;padding:18px!important}
+#blitzLobby.christmas-blitz-lobby .challenge-preview .game-card.rendered{height:min(47vh,390px)!important;max-width:90%!important;max-height:none!important;width:auto!important;flex:none}
+.christmas-deck-caption{font-size:14px;color:#f2deb4;font-weight:900;text-align:center}.christmas-deck-preview>.challenge-week{font-size:19px}
+#blitzLobby.christmas-blitz-lobby .challenge-panel{gap:13px;padding:24px 28px}
+#blitzLobby.christmas-blitz-lobby .challenge-boss-name{font-size:clamp(34px,3.7vw,55px);line-height:1.02}
+#blitzLobby.christmas-blitz-lobby .challenge-note{font-size:14px;line-height:1.45}
+.christmas-event-wallet{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #e6bd4d55;border-bottom:1px solid #e6bd4d55;padding:10px 0;font-weight:900;color:#eee0c0}.christmas-event-wallet b{font-size:25px;color:#ffd35d;margin-right:5px}
+.christmas-reward-note{font-size:14px;line-height:1.5;color:#eadbb6}.christmas-reward-note b{color:#ffd35d}.christmas-reward-note>span{color:#c5beb3;font-size:12px}
+.christmas-blitz-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:0!important}.christmas-blitz-actions .small-btn{min-width:0;width:100%;font-size:16px;padding:12px 8px}
+.christmas-form-status{font-weight:800;font-size:13px;color:#ffdc86;line-height:1.4;margin:0}
+.christmas-overlay{z-index:5000!important;background:rgba(0,0,0,.82)}
+.christmas-result-panel{width:min(700px,94vw)!important;max-height:92vh;overflow:auto;padding:30px!important}
+.christmas-dialog-kicker{font-weight:1000;color:#ffd35d;font-size:17px;font-style:italic;letter-spacing:1px}.christmas-result-panel h2{font-size:36px!important;margin:18px 0!important;font-style:italic;text-transform:uppercase}
+.christmas-dialog-copy{font-size:17px;line-height:1.55;color:#eddfbf}.christmas-dialog-copy p{margin:14px 0}.christmas-result-panel .overlay-actions{flex-wrap:wrap}
+.blitz-scoreboard{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px 0;font-weight:1000}.blitz-score-side{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;max-width:200px;padding:12px;border:3px solid;border-radius:9px;box-shadow:5px 5px 0 #0008;text-shadow:2px 2px #000}.blitz-score-side span{font-size:17px}.blitz-score-side strong{font-size:62px;line-height:1.1}.blitz-score-you{color:#8ff4b8;border-color:#51b980;background:linear-gradient(#153526,#09180f)}.blitz-score-ai{color:#ffaaa6;border-color:#ce5c5c;background:linear-gradient(#39191d,#1a0b0d)}.blitz-score-separator{font-size:28px;color:#fff2c9}
+#game.blitz-match .tag-btn{display:none!important}
+#blitzHud.christmas-score-hud{top:-26px;width:min(330px,46%);padding:4px 8px;z-index:12}
+.christmas-score-hud .challenge-hud-head{font-size:11px}.christmas-score-hud .blitz-compact{margin:3px 0 0;gap:8px}.christmas-score-hud .blitz-score-side{flex-direction:row;max-width:none;justify-content:center;gap:8px;padding:1px 6px;border-width:1px;box-shadow:none;border-radius:4px}.christmas-score-hud .blitz-score-side span{font-size:10px}.christmas-score-hud .blitz-score-side strong{font-size:19px}.christmas-score-hud .blitz-score-separator{font-size:14px}
+#christmasDeckEditor .christmas-editor-card{width:min(1440px,96vw);height:min(860px,94vh);padding:20px 24px;display:flex;flex-direction:column;min-height:0;border-color:#09090b}
+.christmas-editor-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;text-align:left}.christmas-editor-heading .small-logo{font-size:29px;margin:0 0 5px}.christmas-editor-heading .subtitle{font-size:13px;margin:0 0 12px;color:#e8d8b4}.christmas-close{padding:3px 12px!important;min-width:40px;font-size:26px!important;line-height:1}
+.christmas-editor-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(210px,.72fr) minmax(290px,1fr) minmax(380px,1.4fr);gap:18px}
+.christmas-editor-preview{min-height:0;padding:14px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;border:2px solid #d0a33e70;background:linear-gradient(#1f1b17,#07080c);box-shadow:6px 6px #0006}
+#christmasEditorPreview{width:100%;display:flex;align-items:center;justify-content:center;min-height:0;flex:1}#christmasEditorPreview .game-card.rendered{height:min(43vh,380px)!important;width:auto!important;max-width:100%!important;aspect-ratio:1102/1498;transform:none!important}
+#christmasEditorEffect{font-size:12px;line-height:1.45;max-height:90px;overflow:auto;color:#eee0c5;margin:12px 0 0}
+.christmas-editor-selected,.christmas-editor-pool{display:flex;flex-direction:column;min-height:0;border:2px solid #bd994e70;border-radius:10px;padding:12px;background:linear-gradient(#1c1916,#08090e)}
+.christmas-editor-selected .deck-build-top h3{font-size:18px;text-transform:uppercase;font-weight:1000;margin:0 0 6px;display:flex;justify-content:space-between;color:#fff0cf}.christmas-editor-selected .deck-build-top h3 b{color:#ffd35d}.christmas-editor-selected .deck-rules{font-size:11px;margin:0}
+#christmasSelectedGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 0 0;align-content:start;overflow:auto;min-height:0}
+.christmas-selected-card{position:relative;display:block;min-width:0;padding:0;border:0;background:transparent;cursor:pointer;aspect-ratio:1102/1498;color:#fff}.christmas-selected-card .game-card.rendered{width:100%!important;height:100%!important;transform:none!important}.christmas-selected-card>span{position:absolute;bottom:1px;left:1px;right:1px;opacity:0;transition:opacity .12s;background:#000d;color:#ffde93;font:inherit;font-size:11px;font-weight:1000;padding:5px}.christmas-selected-card:hover>span,.christmas-selected-card:focus>span{opacity:1}.christmas-selected-card:focus-visible{outline:3px solid #ffdf6c;outline-offset:2px}
+.christmas-editor-pool .deck-filter-row{display:flex;flex-direction:column;gap:9px;padding:0;margin:0 0 10px;flex:none}.christmas-editor-pool input{width:100%;height:36px;font:inherit;font-size:13px}.christmas-editor-pool .deck-filter-group{gap:5px;display:flex;flex-wrap:wrap}.christmas-editor-pool .deck-filter-chip{font-size:11px;padding:6px 7px}.christmas-editor-pool .deck-filter-groups{padding:0;border:0;margin:0}.christmas-editor-pool .deck-card-pool{display:flex;flex:1;flex-direction:column;gap:8px;min-height:0;overflow:auto;padding:0 4px 0 0}
+.christmas-pool-card{display:flex;width:100%;text-align:left;flex:none;padding:6px 8px;gap:10px;min-height:68px;font:inherit;cursor:pointer;color:#fff2da}.christmas-pool-card img{width:39px;height:53px;object-fit:contain;flex:none}.christmas-pool-card>span{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}.christmas-pool-card strong{font-size:13px;font-weight:1000}.christmas-pool-card small{font-size:10px;color:#d3c29f}.christmas-pool-card b{font-size:12px;color:#ffde7e}.christmas-pool-card em{font-style:normal;font-weight:1000;font-size:21px;color:#ffdf8a}.christmas-pool-card:disabled{opacity:.46;cursor:default}.christmas-pool-card:focus-visible{outline:2px solid #ffdf6c}
+.christmas-editor-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px}.christmas-editor-footer .shop-actions{margin:0;flex:none}.christmas-editor-footer .small-btn{font-size:14px;padding:11px 14px}
+.christmas-candy-amount{
+ display:inline-flex;align-items:center;justify-content:center;gap:.32em;white-space:nowrap
+}
+.christmas-candy-icon{
+ display:inline-block;flex:none;width:.96em;height:1.22em;font-size:.76em;
+ transform:rotate(13deg);
+ filter:drop-shadow(0 0 .65px #e6b96b) drop-shadow(0 1px 1px #000)
+}
+.christmas-candy-icon::before{
+ content:"";display:block;width:100%;height:100%;
+ background:linear-gradient(115deg,#fff3ca55 8%,transparent 38%,#440d1670 95%),
+ repeating-linear-gradient(-43deg,#fff2d6 0 .135em,#c12a3d .145em .285em);
+ /* Rounded hook, straight stem and rounded ends share the same stripes. */
+ mask:
+  radial-gradient(circle at 50% 100%,transparent .165em,#000 .181em .43em,transparent .445em) 0 0 / .96em .47em no-repeat,
+  linear-gradient(#000 0 0) .04em .455em / .265em .63em no-repeat,
+  radial-gradient(circle,#000 .117em,transparent .135em) .04em .945em / .265em .265em no-repeat,
+  radial-gradient(circle,#000 .117em,transparent .135em) .655em .335em / .265em .265em no-repeat
+}
+.christmas-event-wallet .christmas-candy-amount{justify-content:flex-start}
+.christmas-event-wallet .christmas-candy-icon{font-size:16px}
+.christmas-event-wallet .christmas-candy-amount b{margin-right:0}
+.christmas-shop-panel{
+ width:min(1320px,96vw);max-height:92vh;overflow:auto;box-sizing:border-box;
+ padding:clamp(16px,2.4vw,32px);border:2px solid #a97734;border-radius:13px;
+ color:#fff0d3;background:radial-gradient(ellipse at 9% 0,#481b22 0,transparent 58%),
+ radial-gradient(ellipse at 92% 18%,#203f2b 0,transparent 56%),#101010;
+ box-shadow:inset 0 0 0 3px #100b0b99,0 16px 70px #000c
+}
+.christmas-shop-header{
+ display:flex;align-items:center;gap:14px;padding-bottom:15px;margin-bottom:17px;
+ border-bottom:1px solid #c6914f66
+}
+.christmas-shop-header h2{
+ margin:0 auto 0 0;font-size:clamp(24px,3.8vw,48px);font-weight:1000;font-style:italic;
+ text-transform:uppercase;line-height:1;color:#ffdd93;text-shadow:3px 4px #15090a
+}
+.christmas-shop-balance{
+ display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 9px;
+ padding:7px 12px;border:1px solid #cda45c7a;border-radius:7px;background:#160e10;
+ font-size:12px;line-height:1.1
+}
+.christmas-shop-balance strong{grid-row:span 2;color:#ffdc81;font-size:26px}
+.christmas-shop-close{min-width:42px;padding:3px 11px!important;font-size:25px!important;line-height:1.1}
+.christmas-shop-stock{
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,.8vw,13px)
+}
+.christmas-shop-item{
+ --item-color:#e4b979;display:grid;grid-template-rows:auto minmax(2.5em,auto) auto;
+ justify-items:center;gap:5px;min-width:0;padding:9px 7px 12px;text-align:center;
+ border:1px solid #8e734e;border-top:2px solid var(--item-color);
+ border-radius:9px;background:linear-gradient(180deg,#ffffff06,#080909a8)
+}
+.christmas-shop-rare{--item-color:#9ba9ff}.christmas-shop-legend{--item-color:#ffd073}
+.christmas-shop-pack{--item-color:#e28b82}
+.christmas-shop-sleeve{--item-color:#83c692}
+.christmas-shop-art{
+ width:100%;height:clamp(142px,30vh,246px);display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 62%,#ffe4b81b,transparent 70%)
+}
+.christmas-shop-card{
+ height:92%;width:auto;max-width:92%;min-height:0;object-fit:contain;
+ filter:drop-shadow(0 6px 6px #000c)
+}
+.christmas-noel-card-frame{
+ position:relative;display:block;height:92%;width:auto;aspect-ratio:1102/1498;max-width:92%;
+ overflow:hidden;border-radius:4%;isolation:isolate
+}
+.christmas-noel-card-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.christmas-shop-zoom{
+ display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:0;
+ border:0;border-radius:6px;background:transparent;cursor:zoom-in
+}
+.christmas-shop-zoom:hover .christmas-shop-card{filter:drop-shadow(0 0 7px var(--item-color))}
+.christmas-shop-zoom:focus-visible{outline:2px solid #ffdc81;outline-offset:-1px}
+.christmas-shop-product-name{align-self:center}
+.christmas-shop-product-name small{display:block;color:var(--item-color);font-size:12px;margin-top:3px}
+.christmas-shop-item h3{
+ margin:0;align-self:center;color:#fff4db;font-size:clamp(13px,1.35vw,18px);
+ line-height:1.15;text-transform:uppercase;font-weight:1000;font-style:italic
+}
+.christmas-shop-item .christmas-candy-amount{
+ min-width:64px;padding:3px 9px;color:#ffdc81;font-size:20px;line-height:1.1;
+ border:1px solid #a98d546e;border-radius:6px;background:#130d0a
+}
+.christmas-noel-pack{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;
+ width:min(88%,146px);height:94%;gap:5px;isolation:isolate;border-radius:3px;
+ border:1px solid #f1c97e;box-shadow:2px 7px 10px #000c;
+ background:linear-gradient(105deg,#140c12a0,transparent 26%,#fff5cd38 36%,transparent 42%,#3b0f26c7),
+ linear-gradient(#38102062,#19080693),url('../assets/noel/etoile-givree.png') center / cover
+}
+.christmas-noel-pack::before,.christmas-noel-pack::after{
+ content:"";position:absolute;inset:auto 0;height:9%;border-block:1px solid #f2bf74;
+ background:repeating-linear-gradient(90deg,#200c10 0 1px,transparent 1px 4px),
+ linear-gradient(#7a281c,#f0b970 48%,#752519)
+}
+.christmas-noel-pack::before{top:0}.christmas-noel-pack::after{bottom:0}
+.christmas-noel-pack img{width:93%;filter:drop-shadow(0 3px 3px #000)}
+.christmas-noel-pack span{
+ color:#fff4df;font-weight:1000;font-style:italic;letter-spacing:.07em;
+ font-size:clamp(14px,2vw,28px);text-shadow:1px 3px #090503
+}
+.christmas-shop-note{margin:14px 0 0;text-align:center;color:#e0cfb3;font-size:13px}
+.christmas-shop-card-preview{width:min(670px,94vw);text-align:center}
+.christmas-shop-card-preview>.christmas-noel-card-frame{height:68vh;max-width:100%;margin:auto}
+.christmas-noel-pack-reveal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:20px auto}
+.christmas-noel-pack-reveal>img,.christmas-noel-pack-reveal>.christmas-noel-card-frame{width:100%;height:auto;max-width:100%;aspect-ratio:1102/1498;object-fit:contain}
+@media(max-width:1020px){
+ .christmas-shop-stock{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .christmas-shop-stock{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:445px){
+ .christmas-shop-header{flex-wrap:wrap;position:relative;padding-right:42px}
+ .christmas-shop-close{position:absolute;right:0;top:0}
+ .christmas-shop-stock{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#blitzLobby.christmas-blitz-lobby .challenge-panel{gap:10px;padding:22px 28px}
+#blitzLobby.christmas-blitz-lobby .challenge-boss-name{font-size:43px;line-height:1.1}
+#blitzLobby.christmas-blitz-lobby .challenge-rules span{min-height:60px;font-size:12px}
+#blitzLobby.christmas-blitz-lobby .challenge-rules b{font-size:23px}
+#blitzLobby.christmas-blitz-lobby .challenge-note{font-size:13px;line-height:1.4}
+#blitzLobby.christmas-blitz-lobby .christmas-event-wallet{padding:8px 0;font-size:14px}
+#blitzLobby.christmas-blitz-lobby .christmas-blitz-actions .small-btn{font-size:14px;padding:10px 6px}
+.christmas-editor-heading .small-logo{display:inline-block!important;padding:7px 14px!important;border:3px solid #b67d22!important;border-radius:7px;background:linear-gradient(#f8d766,#d38a13)!important;color:#101015!important;font-size:25px!important;line-height:1!important;font-style:italic;font-weight:1000!important;text-transform:uppercase;text-shadow:2px 2px #ffffff50,3px 3px #0004!important;box-shadow:5px 5px #0007}
+@media(max-height:760px){#blitzLobby.christmas-mode-select .challenge-panel{gap:10px;padding:18px 24px}.christmas-mode-art{height:19vh}.christmas-mode-grid .challenge-note{min-height:55px;font-size:13px}.christmas-page-back{margin-top:15px}#blitzLobby.christmas-blitz-lobby .challenge-panel{gap:10px;padding:20px 24px}#blitzLobby.christmas-blitz-lobby .challenge-boss-name{font-size:39px}#blitzLobby.christmas-blitz-lobby .challenge-note{font-size:13px}.christmas-blitz-actions .small-btn{padding:10px 6px;font-size:14px}#blitzLobby.christmas-blitz-lobby .challenge-preview .game-card.rendered{height:43vh!important}}
+/* ALLSTAR's actual components keep their measurements and typography. */
+body.christmas-active{--red:#bc3545;--red2:#641a2a;--blue:#246147;--gold:#f0d18a;background:#070e0d}
+body.christmas-active :is(#menu,:is(#challenge,#blitzLobby),#deckSelect,#game){background:radial-gradient(ellipse at 12% 15%,#a6253424,transparent 40%),radial-gradient(ellipse at 90% 32%,#2c815a26,transparent 42%),linear-gradient(135deg,#060d0b,#111919 60%,#080c11)!important}
+body.christmas-active .home-stage:before{border-color:#bda36a!important;background:linear-gradient(90deg,transparent 0 22%,#e8d6a238 22% 22.5%,transparent 22.5% 77.5%,#e8d6a238 77.5% 78%,transparent 78%),linear-gradient(115deg,#651c2b99,#15291f99 58%,#134b3288)!important;box-shadow:0 0 0 18px #0006,0 20px 60px #0009,inset 0 2px 0 #fff4}
+body.christmas-active .home-light.red{background:linear-gradient(120deg,#c82b4080,#9b1d2c26 42%,transparent 68%)!important}
+body.christmas-active .home-light.blue{background:linear-gradient(240deg,#408b5c88,#30724926 42%,transparent 68%)!important}
+body.christmas-active #menu .stage-spotlight:before,body.christmas-active #menu .crowd-flashes{display:none!important}
+body.christmas-active #menu .stage-spotlight{width:88px;bottom:18px;z-index:1!important}
+body.christmas-active .home-action,body.christmas-active :is(.small-btn,.action-btn):not(.dark){border-color:#c49f5a!important;background:linear-gradient(#347e56,#185237 55%,#103524)!important;color:#fff6db!important;box-shadow:inset 0 0 0 2px #e8ca8638,5px 5px 0 #0007!important;text-shadow:2px 2px 0 #06190e!important}
+body.christmas-active :is(.home-action.primary,#christmasBlitzMode,#blitzStart){background:linear-gradient(#c74c57,#96303f 55%,#601c2b)!important;border-color:#d2ad67!important;text-shadow:2px 2px 0 #3d0a16!important}
+body.christmas-active :is(.small-btn.dark,.christmas-mode-close,.christmas-close){background:linear-gradient(#303a36,#151f1c)!important;border-color:#7b8068!important}
+body.christmas-active :is(.home-action,.small-btn,.action-btn):hover{filter:brightness(1.12)}
+body.christmas-active :is(.menu-card,.challenge-panel,.home-quick-panel,.christmas-editor-selected,.christmas-editor-pool,.collection-preview){background:linear-gradient(150deg,#18261f,#0c1512 55%,#0a0d10)!important;border-color:#9c8653!important}
+body.christmas-active .challenge-panel{background:radial-gradient(ellipse at 0 0,#8b253620,transparent 60%),linear-gradient(#17241e,#090e0d)!important}
+body.christmas-active :is(.challenge-preview,.christmas-editor-preview){background:radial-gradient(ellipse at 50% 15%,#a8915530,transparent 65%),linear-gradient(#14221b,#080d0d)!important;border-color:#a78f58!important}
+body.christmas-active :is(:is(#challenge,#blitzLobby) .small-logo,.christmas-editor-heading .small-logo){background:linear-gradient(#f5e3ad,#c4a05b)!important;border-color:#f3db9c!important;color:#292015!important;text-shadow:1px 1px #fff9!important}
+body.christmas-active :is(.challenge-rules span,.deck-card-row){background:linear-gradient(#1b2b23,#101a16)!important;border-color:#7a8655!important}
+body.christmas-active .deck-card-row.rare{border-color:#688593!important}body.christmas-active .deck-card-row.legende{border-color:#bba15d!important}
+body.christmas-active :is(.christmas-result-panel,.effect-choice-splash){background:linear-gradient(#22302a,#101815)!important;box-shadow:0 0 0 2px #b49c5f88,12px 12px 0 #0007!important}
+body.christmas-active :is(.pile-title,.journal-title){background:linear-gradient(#96333f,#571c29)!important;color:#ffedc6!important}
+body.christmas-active .round-box,body.christmas-active .christmas-score-hud{background:linear-gradient(#203329,#0e1914)!important;border-color:#ac965c!important}
+body.christmas-active #game .ring-mat{background:linear-gradient(#a64f562b 0 49.7%,#f4e7bf88 49.7% 50.3%,#1b744336 50.3% 100%),repeating-linear-gradient(90deg,#ffffff0b 0 2px,transparent 2px 72px),#d7ddd2!important;border-color:#d6c49a!important}
+body.christmas-active #game .ring-frame{outline-color:#d1bd8788!important;box-shadow:inset 0 3px 0 #fff8,0 0 15px #dbc27d22}
+body.christmas-active #game .rope-h{background:linear-gradient(#fff1d0,#d85d63 38%,#9b2536 62%,#f8e5b7)!important}
+body.christmas-active .christmas-account-badge{background:linear-gradient(#263d2d,#101c15)!important;border-color:#b39a5f!important}
+.christmas-garland,.christmas-corner,.christmas-snow{display:none;pointer-events:none!important}
+.christmas-active .christmas-garland{display:block;position:absolute;left:6%;right:6%;top:8px;height:53px;z-index:3;opacity:.95;filter:drop-shadow(0 3px 3px #0008)}.christmas-garland svg{width:100%;height:100%}
+.christmas-active .christmas-corner{display:block;position:absolute;bottom:12px;width:108px;height:108px;z-index:3;filter:drop-shadow(0 8px 5px #0009)}.christmas-corner.left{left:3%}.christmas-corner.right{right:3%;transform:scaleX(-1)}.christmas-corner svg{width:100%;height:100%}
+.christmas-active:has(#menu.active):not(:has(.christmas-overlay.active)) .christmas-snow{display:block;position:fixed;inset:0;overflow:hidden;z-index:0;opacity:.5}.christmas-snow i{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff6df;box-shadow:0 0 4px #fff5;animation:christmasSnow var(--duration) var(--delay) linear infinite}
+/* Decorations stay behind every card, dialog and interaction. */
+body.christmas-active #game.active~.christmas-snow,body.christmas-active:has(.christmas-overlay.active) .christmas-snow{display:none}
+.christmas-christmas-control{display:flex;align-items:center;gap:5px;font-size:11px;margin:8px 0 4px;color:#f0d9a1}.christmas-christmas-control input{accent-color:#43835a}
+@keyframes christmasSnow{from{transform:translate3d(0,-4vh,0)}to{transform:translate3d(25px,105vh,0)}}
+@media(prefers-reduced-motion:reduce){.christmas-snow i{animation:none;top:var(--x)}.christmas-active .home-light{animation:none}}
+
+/* Generated rasters replace the initial vector mock-ups; retain their alpha. */
+.christmas-active .christmas-garland{height:128px;top:-28px;left:4%;right:4%;display:flex;gap:10%;opacity:1}
+.christmas-garland img{display:block;width:45%;height:100%;object-fit:contain;flex:none}
+.christmas-active .christmas-corner{width:145px;height:145px;bottom:8px}
+.christmas-corner img{display:block;width:100%;height:100%;object-fit:contain}
+body.christmas-active #menu .home-main-actions .home-action:nth-child(4),body.christmas-active #menu .home-main-actions .home-action:nth-child(5){background:linear-gradient(#e8c98d22,#2d15075c),url('../assets/noel/bois-sapin.png') center/cover!important;border-color:#c49c62!important;color:#fff2d2!important;text-shadow:2px 2px #2e1305!important}
+body.christmas-active #menu .home-main-actions .home-action:nth-child(6),body.christmas-active #menu .home-main-actions .home-action:nth-child(7){background:linear-gradient(#fffffa,#e3eeed 55%,#c6d8d4)!important;border-color:#e8e8d6!important;color:#15392c!important;text-shadow:1px 1px #fff!important;box-shadow:inset 0 0 0 2px #fff9,5px 5px 0 #0007!important}
+.christmas-bauble-flashes{display:none;pointer-events:none!important}
+.christmas-active .christmas-bauble-flashes{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+.christmas-bauble-flashes img{position:absolute;width:var(--bauble-size);height:auto;object-fit:contain;filter:drop-shadow(0 2px 5px #000a);opacity:0;animation:christmasBaubleGlimmer var(--bauble-duration) var(--bauble-delay) ease-in-out infinite}
+@keyframes christmasBaubleGlimmer{0%,8%,100%{opacity:0;transform:translateY(-3px) scale(.85)}14%,30%{opacity:.8;transform:translateY(0) scale(1)}38%{opacity:0;transform:translateY(3px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.christmas-bauble-flashes img{animation:none;opacity:.55}}
+.christmas-logo-wreath{display:none;pointer-events:none!important}
+.christmas-active .christmas-logo-wreath{display:block;position:absolute;z-index:1;object-fit:contain;filter:drop-shadow(0 3px 5px #0009)}
+.christmas-light-layer{display:none;position:absolute;z-index:4;pointer-events:none!important}
+.christmas-active .christmas-light-layer{display:block}
+.christmas-bulb{position:absolute;width:var(--bulb-size);height:var(--bulb-size);margin-left:calc(var(--bulb-size) / -2);margin-top:calc(var(--bulb-size) / -2);border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff 0 15%,var(--bulb-color) 45% 100%);box-shadow:0 0 4px 1px var(--bulb-color),0 0 11px 3px var(--bulb-halo);opacity:.45;animation:christmasChristmasChase 3.8s var(--bulb-delay) ease-in-out infinite;pointer-events:none}
+.christmas-bulb-twinkle{animation-name:christmasChristmasTwinkle;animation-duration:5.1s}
+@keyframes christmasChristmasChase{0%,100%{opacity:.4;transform:scale(.9)}18%{opacity:1;transform:scale(1.25)}38%{opacity:.65;transform:scale(1)}56%{opacity:1;transform:scale(1.12)}78%{opacity:.42;transform:scale(.9)}}
+@keyframes christmasChristmasTwinkle{0%,100%{opacity:.45;transform:scale(.95)}24%{opacity:1;transform:scale(1.3)}42%{opacity:.5;transform:scale(1)}68%{opacity:.95;transform:scale(1.15)}82%{opacity:.5;transform:scale(.95)}}
+.screen:not(.active) .christmas-bulb,body:has(.christmas-overlay.active) .christmas-bulb{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.christmas-bulb{animation:none;opacity:.72;transform:none}}
+.christmas-active .christmas-electric-strand{top:14px;width:28%;height:28px;z-index:3}
+.christmas-electric-strand.left{left:6%}.christmas-electric-strand.right{right:6%}
+.christmas-light-wire{position:absolute;inset:0;border-bottom:1px solid #c4ad6c80;border-radius:0 0 50% 50%;pointer-events:none}
+/* Cherry lacquer, frosted ivory and candy stripes. Native layout unchanged. */
+body.christmas-active.candy-active{--red:#da2847;--red2:#741327;--blue:#9f1837;--gold:#ffe4a1;background:#180810}
+body.christmas-active.candy-active :is(#menu,:is(#challenge,#blitzLobby),#deckSelect,#game){background:radial-gradient(ellipse at 10% 20%,#fa23482b,transparent 45%),radial-gradient(ellipse at 92% 26%,#eee9ff16,transparent 42%),linear-gradient(135deg,#16060d,#24101b 60%,#0d101a)!important}
+body.christmas-active.candy-active .home-stage:before{border-color:#f3d9cd!important;background:linear-gradient(90deg,transparent 0 22%,#fff4e23d 22% 22.5%,transparent 22.5% 77.5%,#fff4e23d 77.5% 78%,transparent 78%),linear-gradient(115deg,#9d183c88,#1c0e1eaa 58%,#b9334d55)!important;box-shadow:0 0 0 18px #0005,0 20px 60px #0009,inset 0 2px 0 #fff7}
+body.christmas-active.candy-active .home-light.red{background:linear-gradient(120deg,#ed254d99,#e51f4926 42%,transparent 68%)!important}
+body.christmas-active.candy-active .home-light.blue{background:linear-gradient(240deg,#fff0d966,#f9b5c026 42%,transparent 68%)!important}
+body.christmas-active.candy-active .home-action,body.christmas-active.candy-active :is(.small-btn,.action-btn):not(.dark){background:linear-gradient(#ed536c,#bd2142 55%,#8c1530)!important;border-color:#ffeddf!important;color:#fff8e9!important;text-shadow:2px 2px #620e25!important;box-shadow:inset 0 0 0 2px #ffb9c04d,5px 5px 0 #0007!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:nth-child(n){background:linear-gradient(#e84865,#b7193a 62%,#85152d)!important;border-color:#ffe8dd!important;color:#fff8ef!important;text-shadow:2px 2px #630c25!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:nth-child(2),body.christmas-active.candy-active #menu .home-main-actions .home-action:nth-child(3),body.christmas-active.candy-active #menu .home-main-actions .home-action:nth-child(6),body.christmas-active.candy-active #menu .home-main-actions .home-action:nth-child(7){background:linear-gradient(#fffef8,#f8eae8 58%,#e5c9cc)!important;color:#951733!important;text-shadow:1px 1px #fff!important;box-shadow:inset 0 0 0 2px #fff9,5px 5px 0 #0007!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action{position:relative}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:after{content:'';position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:2px;background:repeating-linear-gradient(125deg,#fff4e8 0 8px,#db2b4d 8px 16px);opacity:.65;pointer-events:none}
+body.christmas-active.candy-active :is(.small-btn.dark,.christmas-mode-close,.christmas-close){background:linear-gradient(#49303b,#25131f)!important;border-color:#ad7e8c!important}
+body.christmas-active.candy-active :is(.menu-card,.challenge-panel,.home-quick-panel,.christmas-editor-selected,.christmas-editor-pool,.collection-preview,.challenge-preview,.christmas-editor-preview,.christmas-result-panel,.effect-choice-splash,.round-box,.christmas-score-hud,.christmas-account-badge){background:radial-gradient(ellipse at 0 0,#ad274027,transparent 70%),linear-gradient(#341720,#180e17)!important;border-color:#d3a5a1!important}
+body.christmas-active.candy-active :is(.challenge-rules span,.deck-card-row){background:linear-gradient(#45222e,#25141e)!important}
+body.christmas-active.candy-active :is(.pile-title,.journal-title){background:linear-gradient(#ce3452,#7e1833)!important}
+body.christmas-active.candy-active #game .ring-mat{background:linear-gradient(#e1546940 0 49.7%,#fff3e8 49.7% 50.3%,#e7e1e9bb 50.3% 100%),repeating-linear-gradient(90deg,#ffffff12 0 2px,transparent 2px 72px),#f5d9db!important}
+body.christmas-active.candy-active #game .rope-h{background:repeating-linear-gradient(120deg,#fff8e9 0 18px,#dc3051 18px 36px)!important}
+/* Keep ALLSTAR's original sweeping stage lights; only the fixtures change. */
+body.christmas-active.candy-active #menu .stage-spotlight{display:block!important;width:100px;height:104px;bottom:4%;z-index:1!important}
+body.christmas-active.candy-active #menu .spot-left{left:5%;right:auto}
+body.christmas-active.candy-active #menu .spot-right{right:5%;left:auto}
+body.christmas-active.candy-active #menu .stage-spotlight:after{bottom:64px!important}
+.candy-gift{display:none;pointer-events:none!important}
+.candy-active .candy-gift{display:block;position:absolute;bottom:4%;width:100px;height:104px;z-index:2}
+.candy-gift.left{left:5%}.candy-gift.right{right:5%}
+.candy-gift:before{content:'';position:absolute;inset:6% -22% -8%;background:radial-gradient(ellipse,#ffd89a33,transparent 68%);filter:blur(8px)}
+.candy-gift img{position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #0008) drop-shadow(0 0 9px #ffdfac26)}
+.candy-active .christmas-logo-wreath{visibility:hidden}
+.candy-active .christmas-light-layer:not(.christmas-electric-strand){display:none}
+.candy-active .christmas-bulb{--bulb-color:#fff0ce!important;--bulb-halo:#ffdca080!important}
+.candy-active .christmas-bulb:nth-child(3n){--bulb-color:#ff5a76!important;--bulb-halo:#ff315060!important}
+.christmas-christmas-control[hidden]{display:none}
+#christmasHolidaySelect{background:#25131f;color:#fff0dc;border:1px solid #ba928c;border-radius:4px;padding:5px;font:inherit}
+
+/* Fine detailing, with open sides and a single delicate string of lights. */
+.candy-marquee{display:none;pointer-events:none!important}
+.candy-active .candy-marquee{display:block;position:absolute;left:6.5%;right:6.5%;top:4.2%;height:4px;z-index:1;border-top:1px solid #f6d8cb90;box-shadow:0 1px 7px #ed355026}
+.candy-marquee i{position:absolute;left:var(--lamp-x);top:-3px;width:7px;height:10px;border-radius:45%;background:var(--lamp-color);color:var(--lamp-color);box-shadow:inset 1px 1px 1px #fff8,0 0 6px 1px currentColor,0 0 12px currentColor;animation:candyColorWave 6.4s var(--lamp-delay) linear infinite}
+.candy-active .christmas-electric-strand{display:none}
+@keyframes candyColorWave{0%,24.99%{background:#ff3c4f;color:#ff3c4f;opacity:1}25%,49.99%{background:#ffd34f;color:#ffd34f;opacity:.9}50%,74.99%{background:#5ae38b;color:#5ae38b;opacity:1}75%,100%{background:#fff2cd;color:#fff2cd;opacity:.85}}
+.screen:not(.active) .candy-marquee i,body:has(.christmas-overlay.active) .candy-marquee i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.candy-marquee i{animation:none;opacity:.5}}
+
+/* November 18: Christmas red/green/gold, replacing the candy palette. */
+body.christmas-active.candy-active{--red:#bd2538;--red2:#671728;--blue:#236240;--gold:#edc36b;background:#090f0d}
+body.christmas-active.candy-active :is(#menu,:is(#challenge,#blitzLobby),#deckSelect,#game){background:radial-gradient(ellipse at 10% 20%,#a52d3529,transparent 45%),radial-gradient(ellipse at 92% 26%,#34805a24,transparent 42%),linear-gradient(135deg,#100c10,#0d1712 60%,#0c1015)!important}
+body.christmas-active.candy-active .home-stage:before{border-color:#caa15a!important;background:linear-gradient(90deg,transparent 0 22%,#edd79b38 22% 22.5%,transparent 22.5% 77.5%,#edd79b38 77.5% 78%,transparent 78%),linear-gradient(115deg,#681c2799,#14241c99 58%,#194b3480)!important}
+body.christmas-active.candy-active .home-action,body.christmas-active.candy-active :is(.small-btn,.action-btn):not(.dark){background:linear-gradient(#34865a,#20593d 58%,#123d2a)!important;border-color:#d6ac60!important;color:#fff3d9!important;text-shadow:2px 2px #10281b!important;box-shadow:inset 0 0 0 2px #f3d68b38,5px 5px 0 #0007!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:nth-child(n){background:linear-gradient(#34865a,#20593d 58%,#123d2a)!important;border-color:#d6ac60!important;color:#fff3d9!important;text-shadow:2px 2px #10281b!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:is(:first-child,:nth-child(4),:nth-child(5)){background:linear-gradient(#c54350,#912535 60%,#66182a)!important;color:#fff3d9!important;text-shadow:2px 2px #400f1c!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:is(:nth-child(6),:nth-child(7)){background:linear-gradient(#fffff5,#e9ede6 60%,#d1dcd1)!important;color:#1d4935!important;text-shadow:1px 1px #fff!important;border-color:#dfd9b9!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:after{background:linear-gradient(90deg,transparent,#f8d88d88,transparent);height:1px;opacity:.6}
+body.christmas-active.candy-active :is(.menu-card,.challenge-panel,.home-quick-panel,.christmas-editor-selected,.christmas-editor-pool,.collection-preview,.challenge-preview,.christmas-editor-preview,.christmas-result-panel,.effect-choice-splash,.round-box,.christmas-score-hud,.christmas-account-badge){background:radial-gradient(ellipse at 0 0,#8f273527,transparent 65%),linear-gradient(#19291f,#0c1510)!important;border-color:#bca168!important}
+body.christmas-active.candy-active :is(.challenge-rules span,.deck-card-row){background:linear-gradient(#243a2b,#142218)!important}
+body.christmas-active.candy-active :is(.pile-title,.journal-title){background:linear-gradient(#a53143,#641d2d)!important}
+body.christmas-active.candy-active #game .ring-mat{background:linear-gradient(#a64f562b 0 49.7%,#f4e7bf88 49.7% 50.3%,#1b744336 50.3% 100%),repeating-linear-gradient(90deg,#ffffff0b 0 2px,transparent 2px 72px),#d7ddd2!important}
+body.christmas-active.candy-active #game .rope-h{background:linear-gradient(#fff1d0,#cf4a58 38%,#932638 62%,#f8e5b7)!important}
+
+/* A shared illustrated red/gold treatment ties the set together. */
+body.christmas-active.candy-active .home-stage:before{border-color:#e7b544!important;box-shadow:0 0 0 18px #0005,0 20px 60px #0009,inset 0 2px 0 #ffe8a3aa,0 0 20px #e7ad3f12}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:nth-child(n){border-color:#e9b743!important;box-shadow:inset 0 2px 0 #fff1b95c,inset 0 -3px 0 #07110c66,4px 5px 0 #0008!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:is(:first-child,:nth-child(4),:nth-child(5)){background:linear-gradient(#e53f45,#b51d31 62%,#7e1025)!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:is(:nth-child(2),:nth-child(3)){background:linear-gradient(#3c9860,#1d6841 62%,#12472d)!important}
+.festive-hanging{display:none;position:absolute;top:4.2%;width:64px;height:96px;object-fit:contain;z-index:1;pointer-events:none!important;filter:drop-shadow(0 3px 3px #0007)}
+.candy-active .festive-hanging{display:block}
+.festive-hanging.left{left:24%}.festive-hanging.right{right:24%}
+.candy-active .candy-marquee{border-color:#f6d88e;box-shadow:0 1px 6px #e5ad3f42}
+.candy-active .christmas-bauble-flashes img{filter:drop-shadow(0 2px 2px #0007)}
+.candy-active .candy-gift:after{content:'';position:absolute;left:6%;right:6%;bottom:1px;height:3px;border-radius:50%;background:#ffe5a966;box-shadow:0 0 12px 2px #ffe5a933;pointer-events:none}
+
+/* Selected from the comparison board: snow caps and warm/cool beams. */
+body.christmas-active.candy-active #menu .home-main-actions .home-action{overflow:visible!important}
+body.christmas-active.candy-active #menu .home-main-actions .home-action:before{content:'';position:absolute;left:-4px;right:-4px;top:-16px;height:25px;z-index:2;background:url('../assets/noel/rebord-neige.png') center/100% 480% no-repeat;filter:drop-shadow(0 1px 1px #547b9133);pointer-events:none}
+.festive-frame-snow{display:none;pointer-events:none!important}
+.candy-active .festive-frame-snow{display:block;position:absolute;left:6.2%;right:6.2%;top:calc(4.2% - 13px);height:30px;z-index:2;background:url('../assets/noel/rebord-neige.png') center/100% 480% no-repeat;filter:drop-shadow(0 1px 1px #547b9133)}
+.candy-active .candy-marquee{top:calc(4.2% + 12px);z-index:5}
+body.christmas-active.candy-active #menu .home-center{z-index:6}
+body.christmas-active.candy-active #menu .home-logo-img{position:relative;z-index:1;pointer-events:none}
+body.christmas-active.candy-active #menu .spot-left:after{background:linear-gradient(0deg,#ffe8aab3 0%,#ffd67957 30%,#ffdf9a21 62%,transparent 100%)!important}
+body.christmas-active.candy-active #menu .spot-right:after{background:linear-gradient(0deg,#c0edffbd 0%,#77cfff66 30%,#77cfff26 62%,transparent 100%)!important}
+
+#christmasShopShortcut[hidden],.music-playlists label[hidden]{display:none!important}
+body.christmas-active:has(#menu.active,#blitzLobby.active) #musicToast{display:none!important}

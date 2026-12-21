@@ -6,7 +6,11 @@ const assert=require('assert/strict');
 
 
 (async()=>{const b=await puppeteer.launch({executablePath:chrome,headless:true,pipe:true,args:['--no-sandbox']});try{
-const p=await b.newPage();await p.setViewport({width:844,height:390,isMobile:true,hasTouch:true});await p.goto(testUrl);const f=await(await p.$('iframe')).contentFrame();await f.waitForSelector('#mobileCardViewer');await f.evaluate(()=>{audioManager.setPlaylistEnabled('halloween',true);audioManager.setPlaylistEnabled('wrestlers',false)});
+const p=await b.newPage();await p.setViewport({width:844,height:390,isMobile:true,hasTouch:true});await p.goto(testUrl);const f=await(await p.$('iframe')).contentFrame();await f.waitForSelector('#mobileCardViewer');await f.evaluate(()=>{
+  audioManager.setPlaylistEnabled('halloween',true);
+  audioManager.setPlaylistEnabled('noel',false);
+  audioManager.setPlaylistEnabled('wrestlers',false);
+});
 const cdp=await p.createCDPSession();
 if(await f.$('#mobileEntryPlay'))await f.$eval('#mobileEntryPlay',el=>el.click());
 async function point(x,y){const rect=await p.$eval('iframe',el=>{const r=el.getBoundingClientRect();return{x:r.x,y:r.y,scale:r.width/el.clientWidth}});return{x:rect.x+x*rect.scale,y:rect.y+y*rect.scale}}

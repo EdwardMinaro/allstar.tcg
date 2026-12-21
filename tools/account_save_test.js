@@ -38,6 +38,19 @@ scope(){return {player:PLAYER_STORAGE_KEY,decks:DECK_STORAGE_KEY}},session(){ret
   return{...game,storage,status,transferUi,desktopFiles,recoveries(){return [...values].filter(([key])=>key.startsWith('allstarsRecovery:')).map(([,value])=>JSON.parse(value))},expireToast(){for(const [id,timer] of timers)if(timer.ms===2000){timers.delete(id);timer.fn()}},login:async(next,hydrateOptions)=>{user={uid:next};return game.hydrateCloudSaveForUser(user,hydrateOptions)}};
 }
 if(require.main===module)(async()=>{
+  const event={tokens:3,candy:15,rechargeAt:1797879600000,deck:Array.from({length:10},(_,i)=>'card'+i)};
+  const winter={credits:100,collection:Object.fromEntries(event.deck.map(key=>[key,1])),christmasBlitz:event,savedAt:1};
+  const decks={decks:[],savedAt:1};
+  store.set("winter",{saveLinkVerified:{schema:1,source:"pc-import"},playerState:clone(winter),deckState:decks});
+  const laptop=device("winter"),mobile=device("winter",[],{mobile:true});
+  await laptop.login("winter");
+  winter.christmasBlitz.candy=0;
+  winter.cosmeticInventory={sleeves:{noel:{acquiredAt:1797879600000,source:"noel_2026"}}};
+  laptop.setExportState(winter,decks);laptop.queueCloudSave();await laptop.pushCloudSaveNow();
+  await mobile.login("winter");
+  const synced=JSON.parse(mobile.storage.getItem(mobile.scope().player));
+  assert.deepEqual(synced.christmasBlitz,event);
+  assert.deepEqual(synced.cosmeticInventory,winter.cosmeticInventory);
   store.set("alice",{pseudo:"Alice",playerState:{credits:100,collection:{one:2},boosterTickets:{premium:1},savedAt:1},deckState:{decks:[],savedAt:1}});
   const pc=device("alice"),phone=device("alice");
   phone.storage.setItem("allstarsPlayerV1",JSON.stringify({credits:99999,collection:{intruder:99},savedAt:999999}));

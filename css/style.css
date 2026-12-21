@@ -4,7 +4,7 @@
 html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Rajdhani,Arial,Helvetica,sans-serif;background:#111;color:var(--text)}
 button{font-family:inherit;cursor:pointer}
 .screen{display:none;width:100vw;height:100vh}.screen.active{display:block}.screen-transition{position:fixed;inset:0;z-index:45;background:#020205;opacity:0;pointer-events:none;transition:opacity .28s ease}.screen-transition.active{pointer-events:auto}.screen-transition.to-black,.screen-transition.from-black{opacity:.26}
-#menu,#career,#challenge,#deckSelect,#decks,#shop,#collection,#multi{background:radial-gradient(circle at 15% 15%,rgba(213,43,51,.22),transparent 28%),radial-gradient(circle at 85% 20%,rgba(40,118,214,.20),transparent 28%),linear-gradient(135deg,#08080d,#181827 55%,#08080d)}
+#menu,#career,:is(#challenge,#blitzLobby),#deckSelect,#decks,#shop,#collection,#multi{background:radial-gradient(circle at 15% 15%,rgba(213,43,51,.22),transparent 28%),radial-gradient(circle at 85% 20%,rgba(40,118,214,.20),transparent 28%),linear-gradient(135deg,#08080d,#181827 55%,#08080d)}
 .menu-wrap{height:100%;display:flex;align-items:center;justify-content:center;padding:28px}.menu-card{width:min(860px,94vw);padding:30px;border:3px solid #050508;border-radius:26px;background:linear-gradient(180deg,rgba(22,22,33,.96),rgba(10,10,16,.96));box-shadow:16px 16px 0 rgba(0,0,0,.45);text-align:center}
 .logo{margin:0 0 10px;font-size:60px;line-height:.9;color:var(--gold);text-shadow:3px 3px 0 rgba(0,0,0,.72),0 1px 0 rgba(255,255,255,.2)}.small-logo{font-size:44px}.subtitle{color:var(--muted);margin:0 0 24px;font-size:17px}.subtitle:empty,.save-status:empty{display:none}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.choice{text-align:left;min-height:135px;padding:18px;border-radius:18px;border:2px solid #383846;background:linear-gradient(180deg,#252538,#13131d)}.choice:hover{border-color:var(--gold)}.choice h2{margin:0 0 9px;color:var(--gold);font-size:23px}.choice p{margin:0;color:var(--muted);font-size:14px;line-height:1.35}.small-btn{border:0;border-radius:12px;padding:12px 18px;background:var(--gold);font-weight:1000}.small-btn.dark{background:#333;color:#fff}
 #game{position:relative;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.12),transparent 24%),radial-gradient(circle at 8% 45%,rgba(213,43,51,.18),transparent 27%),radial-gradient(circle at 92% 42%,rgba(40,118,214,.16),transparent 27%),linear-gradient(180deg,#121218,#2f2f33 58%,#141418)}
@@ -3168,7 +3168,7 @@ body.halloween-active #menu .home-quick-actions button:hover{
 #duel .small-logo,
 #tutorial .small-logo,
 #career .small-logo,
-#challenge .small-logo,
+:is(#challenge,#blitzLobby) .small-logo,
 #deckSelect .small-logo,
 #homeOptionsScreen .small-logo,
 #decks .small-logo,
@@ -6742,6 +6742,31 @@ button:disabled,
   border-radius:inherit !important;
 }
 
+/* Painted above the card art in the hand, on the ring and in previews. */
+.christmas-card-foil{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  opacity:.64;
+  mix-blend-mode:screen;
+  background:
+    linear-gradient(124deg,transparent 30%,#66e9e96b 38%,#9272ff82 43%,#ff81ae7c 48%,#ffe4a0a5 51%,#fff5dcc2 52%,#8af5c75d 57%,transparent 65%),
+    repeating-linear-gradient(124deg,transparent 0 4px,#fff7d622 4px 5px);
+  background-size:210% 160%,100% 100%;
+  background-position:66% 33%,center;
+  mask-image:radial-gradient(ellipse at 50% 34%,#0007 0 26%,#000 82%);
+}
+@keyframes christmas-foil-sweep{
+  0%, 12%, 100%{background-position:76% 32%,center}
+  52%, 60%{background-position:28% 70%,center}
+}
+@media(prefers-reduced-motion:no-preference){
+  .christmas-card-foil{animation:christmas-foil-sweep 5.4s ease-in-out infinite}
+  :is(.game-card:hover,.game-card:focus-within,.christmas-shop-zoom:hover,.christmas-shop-zoom:focus-visible) .christmas-card-foil{opacity:.83}
+}
+.render-fallback>.christmas-card-foil{display:none}
+
 @media (min-width:901px){
   #game .zone.man.enemy,
   #game .zone.cat.enemy,
@@ -7014,11 +7039,11 @@ button:disabled,
   background:#0a0b10;
 }
 
-#challenge .challenge-menu-card{
+:is(#challenge,#blitzLobby) .challenge-menu-card{
   width:min(1440px,96vw);
 }
 
-#challenge .small-logo{
+:is(#challenge,#blitzLobby) .small-logo{
   display:inline-block !important;
   margin:0 0 12px !important;
   padding:8px 28px 10px !important;
@@ -7036,7 +7061,7 @@ button:disabled,
   -webkit-text-stroke:0 !important;
 }
 
-#challenge .subtitle{
+:is(#challenge,#blitzLobby) .subtitle{
   color:#ffd35d;
   font-weight:1000;
   text-transform:uppercase;
@@ -7044,12 +7069,12 @@ button:disabled,
   margin-bottom:18px;
 }
 
-#challenge .challenge-layout{
+:is(#challenge,#blitzLobby) .challenge-layout{
   grid-template-columns:minmax(500px,0.95fr) minmax(520px,1.05fr) !important;
   min-height:min(640px,calc(100vh - 210px)) !important;
 }
 
-#challenge .challenge-preview{
+:is(#challenge,#blitzLobby) .challenge-preview{
   min-height:min(640px,calc(100vh - 220px)) !important;
   padding:14px !important;
   display:flex !important;
@@ -7057,7 +7082,7 @@ button:disabled,
   justify-content:center !important;
 }
 
-#challenge .challenge-preview .game-card.rendered{
+:is(#challenge,#blitzLobby) .challenge-preview .game-card.rendered{
   width:auto !important;
   height:min(50vh,500px,calc(100% - 36px)) !important;
   max-width:min(370px,calc(100% - 36px)) !important;
@@ -7066,16 +7091,16 @@ button:disabled,
   align-self:center !important;
 }
 
-#challenge .challenge-preview .game-card.rendered .full-card-art{
+:is(#challenge,#blitzLobby) .challenge-preview .game-card.rendered .full-card-art{
   object-fit:contain !important;
 }
 
 @media (max-width:900px){
-  #challenge .challenge-layout{
+  :is(#challenge,#blitzLobby) .challenge-layout{
     grid-template-columns:1fr;
   }
 
-  #challenge .challenge-preview{
+  :is(#challenge,#blitzLobby) .challenge-preview{
     min-height:min(620px,70vh);
   }
 }
@@ -8579,7 +8604,7 @@ body.halloween-active :is(.collection-toolbar,.deck-inventory-filters,.profile-t
   background-color:#100b07!important;border-color:#a85719!important;color:#fff2df;
 }
 body.halloween-active :is(.pile-title,.journal-title,.log-title){background:linear-gradient(180deg,#e87819,#873706)!important}
-body.halloween-active :is(#career,#challenge,#deckSelect,#homeOptionsScreen,#decks,#shop,#collection,#profileScreen,#multi) .small-logo{
+body.halloween-active :is(#career,:is(#challenge,#blitzLobby),#deckSelect,#homeOptionsScreen,#decks,#shop,#collection,#profileScreen,#multi) .small-logo{
   background:linear-gradient(180deg,#ffae41,#c7590b)!important;
   border-color:#ec9130!important;
 }

@@ -52,9 +52,10 @@ return {
 
 function loadAudio() {
   const source = read(audioPath);
-  const tracks = source.match(/const HALLOWEEN_TRACKS = (\[[\s\S]*?\n\]);/);
-  const match = source.match(/const AUDIO_LIBRARY = (\{[\s\S]*?\n\};)/);
-  return match ? Function("HALLOWEEN_TRACKS",`return ${match[1].replace(/;$/, "")}`)(tracks?JSON.parse(tracks[1]):[]) : { music: {} };
+  // Include all seasonal track lists declared before the library.
+  const declarations = source.match(/^[\s\S]*?const AUDIO_LIBRARY = \{[\s\S]*?\n\};/);
+  if (!declarations) throw new Error("Catalogue audio introuvable");
+  return Function(declarations[0] + "\nreturn AUDIO_LIBRARY;")();
 }
 
 function rarityCounts(cards) {

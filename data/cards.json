@@ -3392,6 +3392,84 @@
       "renderArt": "assets/card_renders/rare_managers_r_man_halloween.png",
       "exclusiveEvent": "halloween_2026",
       "musicId": "r_man"
+    },
+    {
+      "key": "rare_catcheurs_black_sam_noel",
+      "type": "Catcheur",
+      "rarity": "Rare",
+      "name": "Black Sam",
+      "stats": {
+        "Force": 8,
+        "Vitesse": 3,
+        "Technique": 6,
+        "Charisme": 7
+      },
+      "effect": "Avant chaque duel, lancez un dé. Pour ce duel, gagnez +1 Force et Charisme sur 3 ou moins, +2 sur 4 ou plus.",
+      "ability": "noelBlackSamDie",
+      "renderArt": "assets/card_renders/noel_black_sam.png",
+      "exclusiveEvent": "noel_2026",
+      "musicId": "black_sam"
+    },
+    {
+      "key": "rare_managers_yann_le_kersaudec_noel",
+      "type": "Manager",
+      "rarity": "Rare",
+      "name": "Yann Le Kersaudec",
+      "stats": {},
+      "effect": "Tant que cette carte est en jeu, vos cartes événementielles ignorent les malus et les annulations adverses.",
+      "ability": "noelYannProtection",
+      "renderArt": "assets/card_renders/noel_yann_le_kersaudec.png",
+      "exclusiveEvent": "noel_2026"
+    },
+    {
+      "key": "legende_catcheurs_rayen_gurzil_noel",
+      "type": "Catcheur",
+      "rarity": "Legende",
+      "name": "Rayen Gurzil",
+      "stats": {
+        "Force": 8,
+        "Vitesse": 6,
+        "Technique": 6,
+        "Charisme": 8
+      },
+      "effect": "Si vous avez perdu le duel précédent, gagnez +3 dans la statistique de ce duel.",
+      "ability": "noelRayenComeback",
+      "renderArt": "assets/card_renders/noel_rayen_gurzil.png",
+      "exclusiveEvent": "noel_2026",
+      "musicId": "rayen_gurzil"
+    },
+    {
+      "key": "legende_catcheurs_erik_inoa_noel",
+      "type": "Catcheur",
+      "rarity": "Legende",
+      "name": "Erik Inoa",
+      "stats": {
+        "Force": 7,
+        "Vitesse": 5,
+        "Technique": 7,
+        "Charisme": 9
+      },
+      "effect": "Apparition : gagnez +2 dans la meilleure statistique de base du catcheur adverse.",
+      "ability": "noelErikCopyStrength",
+      "renderArt": "assets/card_renders/noel_erik_inoa.png",
+      "exclusiveEvent": "noel_2026"
+    },
+    {
+      "key": "legende_catcheurs_dorian_garcia_noel",
+      "type": "Catcheur",
+      "rarity": "Legende",
+      "name": "Dorian Garcia",
+      "stats": {
+        "Force": 5,
+        "Vitesse": 8,
+        "Technique": 6,
+        "Charisme": 9
+      },
+      "effect": "Au prochain duel, gagnez +1 Charisme après une victoire en Vitesse, ou +1 Vitesse après une victoire en Charisme.",
+      "ability": "noelDorianAlternation",
+      "renderArt": "assets/card_renders/noel_dorian_garcia.png",
+      "exclusiveEvent": "noel_2026",
+      "musicId": "dorian_garcia"
     }
   ]
 }

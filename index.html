@@ -5,6 +5,7 @@
 <title>ALLSTARS</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/christmas.css">
 <link rel="stylesheet" href="css/match-preview.css">
 <link rel="stylesheet" href="css/online-lobby.css">
 <link rel="stylesheet" href="css/mobile.css">
@@ -108,7 +109,7 @@
         <button class="home-action primary" onclick="showCareer()">Carrière</button>
         <button class="home-action" onclick="showDuelMenu()">Duel Libre</button>
         <button class="home-action" onclick="showMulti()">Jouer en ligne</button>
-        <button class="home-action" onclick="showAllstarChallenge()">Défi ALLSTAR</button>
+        <button class="home-action" onclick="christmasModes()">Défi ALLSTAR</button>
         <button class="home-action" onclick="showDecks()">Decks</button>
         <button class="home-action" onclick="showShop()">Boutique</button>
         <button class="home-action" onclick="showCollection()">Collection</button>
@@ -295,6 +296,7 @@
             <fieldset class="music-playlists"><legend>Playlists</legend>
               <label><input type="checkbox" class="music-playlist-control" data-playlist="wrestlers"> Catcheurs</label>
               <label><input type="checkbox" class="music-playlist-control" data-playlist="halloween"> Halloween</label>
+              <label><input type="checkbox" class="music-playlist-control" data-playlist="noel"> Noël</label>
             </fieldset>
             <span class="music-playlist-status" aria-live="polite"></span>
             <label for="homeMusicSelect">Morceau</label>
@@ -388,6 +390,7 @@
       <fieldset class="music-playlists"><legend>Playlists</legend>
         <label><input type="checkbox" class="music-playlist-control" data-playlist="wrestlers"> Catcheurs</label>
         <label><input type="checkbox" class="music-playlist-control" data-playlist="halloween"> Halloween</label>
+        <label><input type="checkbox" class="music-playlist-control" data-playlist="noel"> Noël</label>
       </fieldset>
       <span class="music-playlist-status" aria-live="polite"></span>
       <label for="musicSelect">Morceau</label>
@@ -643,6 +646,7 @@
       </div>
       <div class="booster-ticket-grid" id="boosterTicketGrid"></div>
       <div class="shop-actions">
+        <button id="christmasShopShortcut" class="small-btn" onclick="loadBlitz();christmasShop()" hidden>Boutique de Noël</button>
         <button class="small-btn" onclick="showCollection()">Voir la collection</button>
         <button class="small-btn dark" onclick="showMenu()">Retour</button>
       </div>
@@ -996,6 +1000,7 @@
 <script src="js/roomService.js"></script>
 <script src="js/multiplayerClient.js"></script>
 <script src="js/game.js"></script>
+<script src="js/christmas.js"></script>
 <script src="js/mobile.js"></script>
 <script src="js/mobile-entry.js"></script>
 </body>
